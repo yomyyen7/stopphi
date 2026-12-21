@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="StopPhi: AI scam detector for SMS & mobile money">
+  <title>StopPhi: Stop scams before you send</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icons/icon-192.png" alt="" width="36" height="36">
+      <span>Stop<b>Phi</b></span>
+    </div>
+    <button id="lang" class="lang" type="button" aria-label="Switch language">FR</button>
+  </header>
+
+  <main>
+    <h1 data-i18n="title">Is this message a scam?</h1>
+    <p class="sub" data-i18n="subtitle">Paste a suspicious SMS or WhatsApp message. StopPhi checks it in seconds.</p>
+
+    <form id="form">
+      <textarea id="text" rows="6" required maxlength="5000"
+        data-i18n-placeholder="placeholder"
+        placeholder="Paste the message here…"></textarea>
+      <div class="row">
+        <button id="paste" type="button" class="ghost" data-i18n="paste">Paste</button>
+        <button id="submit" type="submit" class="primary" data-i18n="check">Check message</button>
+      </div>
+    </form>
+
+    <section id="result" class="result" hidden aria-live="polite">
+      <div class="verdict">
+        <span id="verdict-label"></span>
+        <span id="score" class="score"></span>
+      </div>
+      <p id="explanation" class="explanation"></p>
+      <ul id="indicators" class="indicators"></ul>
+      <div class="advice"><b data-i18n="reflex">Right reflex:</b> <span id="advice"></span></div>
+    </section>
+
+    <p id="error" class="error" hidden></p>
+  </main>
+
+  <footer data-i18n="footer">StopPhi never stores your messages. Built for ForgeHacks 2026.</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

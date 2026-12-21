@@ -1,0 +1,52 @@
+# StopPhi
+
+**Stop scams before you send.** StopPhi is an AI scam detector for SMS, WhatsApp and mobile money messages.
+Paste or share a suspicious message: StopPhi tells you in seconds if it is a **scam**, **suspicious** or **safe**,
+explains why in plain language (English or French) and gives you the right reflex.
+
+Built for [ForgeHacks December 2026](https://forgehacks-december-2026.devpost.com/) (AI + Cybersecurity track).
+
+## How it works
+
+1. **PWA front-end** (`frontend/`): installable web app, works on any phone. On Android, a WhatsApp message can be shared straight to StopPhi.
+2. **Classifier** (`backend/app/model.py`): TF-IDF on words and characters + logistic regression, trained on our own dataset of scam and safe messages in English and French (`data/messages.csv`).
+3. **Red-flag detector** (`backend/app/indicators.py`): finds the tricks scammers use (shortened links, code requests, fake prizes, urgency, "sent by mistake"…).
+4. **Explanation** (`backend/app/explain.py`): an LLM explains the verdict in plain language. Without an API key, a built-in template is used, so the app always works.
+
+## Run it locally
+
+```bash
+cd backend
+pip install -r requirements.txt
+python train.py                 # trains the model from data/messages.csv
+uvicorn app.main:app --reload   # then open http://127.0.0.1:8000
+```
+
+Optional, for LLM explanations: copy `.env.example`, fill in your key, and export the variables before starting the server.
+
+Run the tests: `cd backend && pytest`
+
+## API
+
+`POST /api/analyze` with `{"text": "...", "lang": "en" | "fr"}` returns:
+
+```json
+{
+  "verdict": "scam",
+  "score": 0.87,
+  "indicators": [{"key": "short_link", "label": "Shortened or hidden link"}],
+  "explanation": "...",
+  "explanation_source": "llm",
+  "advice": "Don't click, don't reply and never share a code..."
+}
+```
+
+## Team
+
+- **YEO**: AI & back-end
+- **Albert**: front-end (PWA)
+- **Romuald**: data, testing & presentation
+
+## Privacy
+
+StopPhi does not store the messages it analyses.
