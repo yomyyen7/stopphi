@@ -1,0 +1,31 @@
+text,label,lang
+"Votre portefeuille sera désactivé ce soir. Confirmez votre identité avec votre code secret sur https://wallet-check.example",scam,fr
+"Vous avez été tiré au sort pour recevoir 75000 FCFA. Payez les frais de transfert avant 18h pour récupérer votre cadeau.",scam,fr
+"Un acheteur a envoyé un paiement par erreur. Remboursez-le immédiatement sur le nouveau compte indiqué dans ce message.",scam,fr
+"Votre dossier de prêt est accepté. Envoyez 15000 FCFA de frais de déblocage afin que les fonds soient versés aujourd'hui.",scam,fr
+"Votre carte SIM arrive à expiration. Répondez avec votre code PIN pour éviter la coupure de votre ligne.",scam,fr
+"Nous avons détecté une connexion inhabituelle. Ouvrez https://secure-espace.example avant minuit pour conserver l'accès à votre compte.",scam,fr
+"Bonjour, votre colis est retenu. Réglez 1200 FCFA de frais douaniers via ce lien pour organiser la livraison.",scam,fr
+"Congratulations, your wallet has won a cash reward. Send the verification fee today to unlock your prize.",scam,en
+"Your bank access will be frozen in two hours. Reply with the one-time code you just received to restore it.",scam,en
+"I sent the transfer to the wrong number. Please return the money to this new account as soon as possible.",scam,en
+"You have been selected for a remote job. Pay the registration fee before we can send your first salary.",scam,en
+"Your parcel is waiting at customs. Click the payment link within 30 minutes or it will be destroyed.",scam,en
+"Security alert: verify your password at https://account-review.example to prevent permanent closure.",scam,en
+"Claim your exclusive mobile bonus now. Text your secret PIN to this service agent for activation.",scam,en
+"Votre compte mobile money a reçu un bonus exceptionnel. Envoyez le code reçu par SMS pour confirmer le retrait.",scam,fr
+"Le cours de français commence à 9h demain. N'oublie pas ton cahier.",safe,fr
+"Votre rendez-vous médical est confirmé pour mardi à 14h. Merci d'arriver dix minutes en avance.",safe,fr
+"Votre facture d'électricité a été réglée. Merci pour votre paiement.",safe,fr
+"La commande [REFERENCE] sera livrée vendredi entre 9h et 12h.",safe,fr
+"Le train à destination de Bouaké partira du quai 3 à 7h15.",safe,fr
+"Votre abonnement internet a été renouvelé pour le mois prochain.",safe,fr
+"Merci pour votre inscription. La réunion en ligne commencera à 16h avec le lien habituel.",safe,fr
+"Are we still meeting outside the library after class today?",safe,en
+"Your electricity payment was received successfully. Thank you.",safe,en
+"The order [REFERENCE] has been shipped and should arrive on Friday.",safe,en
+"Your appointment is confirmed for Tuesday at 2 pm. Please arrive ten minutes early.",safe,en
+"The team meeting has moved to 4 pm; the video link is unchanged.",safe,en
+"Your monthly data plan renewed successfully. Enjoy your internet service.",safe,en
+"I left the documents at the reception desk for you to collect tomorrow.",safe,en
+"Le service client a bien enregistré votre demande. Nous vous répondrons dans les deux jours ouvrés.",safe,fr
