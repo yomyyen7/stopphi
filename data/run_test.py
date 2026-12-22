@@ -41,7 +41,7 @@ for index, row in enumerate(tests, start=1):
         raise SystemExit(f"API unavailable for test {index}: {exc}") from exc
 
 with RESULT_FILE.open("w", encoding="utf-8", newline="") as handle:
-    fields = ["text", "label", "lang", "verdict", "score", "correct", "error_type"]
+    fields = ["text", "label", "lang", "source", "verdict", "score", "correct", "error_type"]
     writer = csv.DictWriter(handle, fieldnames=fields)
     writer.writeheader()
     writer.writerows(results)
