@@ -55,6 +55,21 @@ The free plan sleeps after 15 minutes without traffic; the first visit then take
 - **Albert**: front-end (PWA)
 - **Romuald**: data, testing & presentation
 
+## Evaluation
+
+The training dataset contains 205 anonymised messages: 105 scams and 100 safe messages,
+in English and French. On 30 unseen messages from the public SMS Spam Collection, StopPhi
+classified 20 correctly (**66.7%**). The test contained 15 scams and 15 safe messages.
+Five scams were classified as suspicious, one scam was classified as safe, and four safe
+messages were classified as suspicious. These results are kept in `data/test_results.csv`.
+
+The public English messages come from the SMS Spam Collection v.1. Synthetic messages are
+marked `synthetic` in the dataset and are never presented as messages actually received.
+
+Demo link: [TODO - add the deployed URL]
+
+Screenshots: [TODO - add demo screenshots]
+
 ## Privacy
 
 StopPhi does not store the messages it analyses. The verdict is computed on our own server.
