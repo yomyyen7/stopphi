@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b1220">
+  <meta name="color-scheme" content="dark">
   <meta name="description" content="StopPhi: AI scam detector for SMS & mobile money">
   <title>StopPhi: Stop scams before you send</title>
   <link rel="manifest" href="manifest.webmanifest">
@@ -12,42 +13,77 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip" href="#text" data-i18n="skip">Skip to the message box</a>
+
   <header class="top">
     <div class="brand">
       <img src="icons/icon-192.png" alt="" width="36" height="36">
       <span>Stop<b>Phi</b></span>
     </div>
-    <button id="lang" class="lang" type="button" aria-label="Switch language">FR</button>
+    <button id="lang" class="lang" type="button" data-i18n-aria="switchLang" aria-label="Passer en français">FR</button>
   </header>
 
   <main>
-    <h1 data-i18n="title">Is this message a scam?</h1>
-    <p class="sub" data-i18n="subtitle">Paste a suspicious SMS or WhatsApp message. StopPhi checks it in seconds.</p>
+    <section class="hero">
+      <p class="tagline" data-i18n="tagline">Stop scams before you send.</p>
+      <h1 data-i18n="title">Is this message a scam?</h1>
+      <p class="sub" data-i18n="subtitle">Paste a suspicious SMS or WhatsApp message. StopPhi checks it in seconds.</p>
+    </section>
 
-    <form id="form">
+    <form id="form" class="card input-card">
+      <label for="text" class="label" data-i18n="label">Message to check</label>
       <textarea id="text" rows="6" required maxlength="5000"
         data-i18n-placeholder="placeholder"
         placeholder="Paste the message here…"></textarea>
       <div class="row">
-        <button id="paste" type="button" class="ghost" data-i18n="paste">Paste</button>
-        <button id="submit" type="submit" class="primary" data-i18n="check">Check message</button>
+        <button id="paste" type="button" class="ghost">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5H5v15h14V5h-2" /></svg>
+          <span data-i18n="paste">Paste</span>
+        </button>
+        <button id="clear" type="button" class="ghost">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          <span data-i18n="clear">Clear</span>
+        </button>
       </div>
+      <button id="submit" type="submit" class="primary">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>
+        <span data-i18n="check">Check message</span>
+      </button>
     </form>
 
-    <section id="result" class="result" hidden aria-live="polite">
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section id="result" class="card result" hidden aria-live="polite" tabindex="-1">
       <div class="verdict">
-        <span id="verdict-label"></span>
-        <span id="score" class="score"></span>
+        <span id="verdict-icon" class="verdict-icon" aria-hidden="true"></span>
+        <div>
+          <p class="verdict-kicker" data-i18n="verdictKicker">Verdict</p>
+          <h2 id="verdict-label"></h2>
+        </div>
+      </div>
+      <div class="meter">
+        <div class="meter-head">
+          <span data-i18n="scamRisk">Scam risk</span>
+          <b id="score"></b>
+        </div>
+        <div class="meter-track" aria-hidden="true"><div id="meter-fill" class="meter-fill"></div></div>
       </div>
       <p id="explanation" class="explanation"></p>
-      <ul id="indicators" class="indicators"></ul>
-      <div class="advice"><b data-i18n="reflex">Right reflex:</b> <span id="advice"></span></div>
+      <div id="indicators-block">
+        <h3 class="small-title" data-i18n="redFlags">Red flags found</h3>
+        <ul id="indicators" class="indicators"></ul>
+      </div>
+      <div class="advice">
+        <h3 data-i18n="reflex">Right reflex</h3>
+        <p id="advice"></p>
+      </div>
     </section>
-
-    <p id="error" class="error" hidden></p>
   </main>
 
-  <footer data-i18n="footer">StopPhi never stores your messages. Built for ForgeHacks 2026.</footer>
+  <footer>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 018 0v3" /></svg>
+    <span data-i18n="footer">StopPhi never stores your messages. Built for ForgeHacks 2026.</span>
+  </footer>
 
   <script src="app.js"></script>
 </body>

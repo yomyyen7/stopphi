@@ -4,29 +4,52 @@ const API_URL = "";
 
 const I18N = {
   en: {
+    skip: "Skip to the message box",
+    switchLang: "Passer en français",
+    tagline: "Stop scams before you send.",
     title: "Is this message a scam?",
     subtitle: "Paste a suspicious SMS or WhatsApp message. StopPhi checks it in seconds.",
+    label: "Message to check",
     placeholder: "Paste the message here…",
     paste: "Paste",
+    clear: "Clear",
     check: "Check message",
     checking: "Checking…",
-    reflex: "Right reflex:",
+    verdictKicker: "Verdict",
+    scamRisk: "Scam risk",
+    redFlags: "Red flags found",
+    reflex: "Right reflex",
     footer: "StopPhi never stores your messages. Built for ForgeHacks 2026.",
     verdict: { scam: "SCAM", suspicious: "SUSPICIOUS", safe: "LOOKS SAFE" },
     error: "Could not check the message. Please try again.",
   },
   fr: {
+    skip: "Aller à la zone du message",
+    switchLang: "Switch to English",
+    tagline: "Stoppez l'arnaque avant d'envoyer.",
     title: "Ce message est-il une arnaque ?",
     subtitle: "Collez un SMS ou un message WhatsApp suspect. StopPhi le vérifie en quelques secondes.",
+    label: "Message à vérifier",
     placeholder: "Collez le message ici…",
     paste: "Coller",
+    clear: "Effacer",
     check: "Vérifier le message",
     checking: "Vérification…",
-    reflex: "Bon réflexe :",
+    verdictKicker: "Verdict",
+    scamRisk: "Risque d'arnaque",
+    redFlags: "Indices repérés",
+    reflex: "Bon réflexe",
     footer: "StopPhi n'enregistre jamais vos messages. Créé pour ForgeHacks 2026.",
     verdict: { scam: "ARNAQUE", suspicious: "SUSPECT", safe: "FIABLE" },
     error: "Impossible de vérifier le message. Réessayez.",
   },
+};
+
+// Verdict icons (inline SVG paths, drawn with currentColor).
+const ICONS = {
+  scam: '<path d="M6 6l12 12M18 6L6 18" />',
+  suspicious: '<path d="M12 5v9M12 19h.01" />',
+  safe: '<path d="M5 12.5l4.5 4.5L19 7" />',
 };
 
 let lang = (() => {
@@ -34,12 +57,14 @@ let lang = (() => {
 })();
 
 const $ = (id) => document.getElementById(id);
+const submitLabel = () => $("submit").querySelector("span");
 
 function applyLang() {
   const t = I18N[lang];
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t[el.dataset.i18n]; });
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t[el.dataset.i18nPlaceholder]; });
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t[el.dataset.i18nAria]); });
   $("lang").textContent = lang === "en" ? "FR" : "EN";
 }
 
@@ -51,7 +76,15 @@ $("lang").addEventListener("click", () => {
 });
 
 $("paste").addEventListener("click", async () => {
-  try { $("text").value = await navigator.clipboard.readText(); } catch { $("text").focus(); }
+  try { $("text").value = await navigator.clipboard.readText(); } catch {}
+  $("text").focus();
+});
+
+$("clear").addEventListener("click", () => {
+  $("text").value = "";
+  $("result").hidden = true;
+  $("error").hidden = true;
+  $("text").focus();
 });
 
 $("form").addEventListener("submit", (e) => { e.preventDefault(); check(); });
@@ -61,7 +94,7 @@ async function check() {
   if (!text) return;
   const t = I18N[lang];
   const btn = $("submit");
-  btn.disabled = true; btn.textContent = t.checking; $("error").hidden = true;
+  btn.disabled = true; submitLabel().textContent = t.checking; $("error").hidden = true;
   try {
     const r = await fetch(`${API_URL}/api/analyze`, {
       method: "POST",
@@ -73,23 +106,28 @@ async function check() {
   } catch (err) {
     $("error").textContent = t.error; $("error").hidden = false;
   } finally {
-    btn.disabled = false; btn.textContent = t.check;
+    btn.disabled = false; submitLabel().textContent = t.check;
   }
 }
 
 function show(data) {
   const t = I18N[lang];
   const box = $("result");
-  box.className = `result ${data.verdict}`;
+  const pct = Math.round(data.score * 100);
+  box.className = `card result ${data.verdict}`;
+  $("verdict-icon").innerHTML = `<svg viewBox="0 0 24 24">${ICONS[data.verdict] || ""}</svg>`;
   $("verdict-label").textContent = t.verdict[data.verdict];
-  $("score").textContent = `${Math.round(data.score * 100)}%`;
+  $("score").textContent = `${pct}%`;
+  $("meter-fill").style.width = "0";
+  requestAnimationFrame(() => { $("meter-fill").style.width = `${pct}%`; });
   $("explanation").textContent = data.explanation;
   $("indicators").replaceChildren(...data.indicators.map((i) => {
     const li = document.createElement("li"); li.textContent = i.label; return li;
   }));
+  $("indicators-block").hidden = data.indicators.length === 0;
   $("advice").textContent = data.advice;
   box.hidden = false;
-  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  box.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 // Web Share Target: a message shared to StopPhi from WhatsApp arrives as ?text=… (Android).
