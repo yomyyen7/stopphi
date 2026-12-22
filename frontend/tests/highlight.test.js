@@ -1,0 +1,50 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { annotate, PATTERNS } from "../js/highlight.js";
+
+const marks = (text, keys) => annotate(text, keys).segments.filter((s) => s.numbers.length).map((s) => [s.text, ...s.numbers]);
+
+test("patterns are the same as the back end's", () => {
+  const python = readFileSync(new URL("../../backend/app/indicators.py", import.meta.url), "utf8");
+  const block = python.slice(python.indexOf("_PATTERNS = {"), python.indexOf("_COMPILED"));
+  const backend = Object.fromEntries([...block.matchAll(/^\s+"(\w+)": r"(.*)",$/gm)].map(([, key, rx]) => [key, rx]));
+  assert.ok(Object.keys(backend).length >= 10);
+  assert.deepEqual(PATTERNS, backend);
+});
+
+test("clues are numbered in reading order and marked whole", () => {
+  const text = "Congratulations! You won $500. Claim now: bit.ly/gift-xx";
+  assert.deepEqual(marks(text, ["short_link", "prize", "urgency", "money_amount"]),
+    [["Congratulations", 1], ["won", 1], ["$500", 2], ["now", 3], ["bit.ly/gift-xx", 4]]);
+  assert.deepEqual(annotate(text, ["short_link", "prize", "urgency", "money_amount"]).order,
+    ["prize", "money_amount", "urgency", "short_link"]);
+});
+
+test("segments always give the original text back", () => {
+  for (const text of ["", "no clue", "Pay $1,000 now!", "a\n<b>code</b>\n(bit.ly/x), é 👋 code"]) {
+    assert.equal(annotate(text, Object.keys(PATTERNS)).segments.map((s) => s.text).join(""), text);
+  }
+});
+
+test("only the clues found by the API are marked", () => {
+  assert.deepEqual(marks("Send your code now", ["urgency"]), [["now", 1]]);
+  assert.deepEqual(marks("Send your code now", []), []);
+  assert.deepEqual(marks("Send your code now", ["unknown_key"]), []);
+});
+
+test("a link is marked without the punctuation around it", () => {
+  assert.deepEqual(marks("Go (https://wave-gift.xyz/a?b=1).", ["link"]), [["https://wave-gift.xyz/a?b=1", 1]]);
+  assert.deepEqual(marks("Ouvrez «cutt.ly/pkg», vite", ["short_link"]), [["cutt.ly/pkg", 1]]);
+});
+
+test("amounts and accented words are marked whole", () => {
+  assert.deepEqual(marks("Pay $1,000. Merci", ["money_amount"]), [["$1,000", 1]]);
+  assert.deepEqual(marks("Compte bloqué, remboursez 25 000 F", ["account_threat", "wrong_transfer", "money_amount"]),
+    [["bloqué", 1], ["remboursez", 2], ["25 000 F", 3]]);
+});
+
+test("a clue covered by a longer passage shares its number spot only when it has no other", () => {
+  assert.deepEqual(marks("Open bit.ly/gift", ["short_link", "prize"]), [["bit.ly/gift", 1, 2]]);
+  assert.deepEqual(marks("A gift: bit.ly/gift", ["short_link", "prize"]), [["gift", 1], ["bit.ly/gift", 2]]);
+});

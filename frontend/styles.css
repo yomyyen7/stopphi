@@ -77,6 +77,24 @@ footer { padding-block: 20px calc(20px + env(safe-area-inset-bottom, 0px)); bord
 .sheet-tools { display: flex; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #d5dbe6; }
 .message { font-size: var(--size-message); line-height: 1.85; white-space: pre-wrap; overflow-wrap: anywhere; }
 
+/* ---------- Clue marks ---------- */
+mark {
+  padding: 2px 3px; border-radius: 2px; color: inherit;
+  background: linear-gradient(var(--v-mark) 0 0) no-repeat 0 0 / 100% 100%;
+  box-shadow: inset 0 -2px var(--v);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  animation: mark-in .3s ease-out calc(var(--rank) * .12s) backwards;
+}
+@keyframes mark-in { from { background-size: 0 100%; box-shadow: inset 0 0 var(--v); } }
+.number {
+  display: inline-grid; place-items: center; flex: none; min-width: 24px; height: 24px; border-radius: 12px;
+  background: var(--text); color: var(--night); font-size: .8125rem; font-weight: 800; line-height: 1;
+}
+.number-none { background: none; border: 2px solid var(--line); }
+.keep-together { white-space: nowrap; }
+mark .number::before { content: attr(data-n); }
+mark .number { min-width: 18px; height: 18px; margin-left: 4px; background: var(--ink); color: #fff; font-size: .75rem; vertical-align: .3em; }
+
 /* ---------- Messages to the user ---------- */
 .error:empty { display: none; }
 .error { margin-top: 12px; padding-left: 12px; border-left: 4px solid #ef4444; color: #fecaca; }
@@ -96,9 +114,9 @@ footer { padding-block: 20px calc(20px + env(safe-area-inset-bottom, 0px)); bord
 .result .error { margin: 0 0 var(--gap); }
 .columns, .findings { display: grid; gap: var(--gap); align-items: start; align-content: start; }
 .columns > * { min-width: 0; }
+.findings h2 { margin-bottom: 4px; }
 .clues { list-style: none; }
 .clues li { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.reflex h2 { margin-bottom: 4px; }
 .reflex { padding-left: 16px; border-left: 4px solid var(--green); }
 
 /* ---------- Large screens ---------- */
