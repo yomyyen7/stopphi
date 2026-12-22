@@ -23,8 +23,9 @@ let slowTimer;
 const onResultScreen = () => !$("result").hidden;
 
 // The address decides the screen, so Back, Forward and links all work the same way.
+// "#/how" and not "#how": the browser would scroll to the element with that id.
 function currentScreen() {
-  if (location.hash === "#history" || location.hash === "#how") return location.hash.slice(1);
+  if (location.hash === "#/history" || location.hash === "#/how") return location.hash.slice(2);
   checked = results[history.state?.result] ?? null; // null after a reload: back to the form
   return checked ? "result" : "home";
 }
