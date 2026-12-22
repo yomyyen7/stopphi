@@ -1,6 +1,6 @@
 // Caches the app shell so StopPhi opens instantly and installs as a PWA.
 // The analysis itself needs the network (calls to /api).
-const CACHE = "stopphi-v2";
+const CACHE = "stopphi-v3";
 const SHELL = ["/", "/index.html", "/styles.css", "/app.js", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {

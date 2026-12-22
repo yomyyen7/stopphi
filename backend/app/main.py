@@ -1,12 +1,16 @@
 """StopPhi API. Run: uvicorn app.main:app --reload (from the backend folder)."""
 from pathlib import Path
 
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")  # local dev only; must run before the other imports read os.environ
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from .explain import ADVICE, explain
+from .explain import ADVICE, explain, llm_enabled
 from .indicators import find_indicators
 from .model import scam_probability, verdict_for
 
@@ -35,7 +39,8 @@ class AnalyzeOut(BaseModel):
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok"}
+    # Says whether LLM explanations are configured, never the key itself.
+    return {"status": "ok", "llm": llm_enabled()}
 
 
 @app.post("/api/analyze", response_model=AnalyzeOut)
