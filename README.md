@@ -11,7 +11,7 @@ Built for [ForgeHacks December 2026](https://forgehacks-december-2026.devpost.co
 1. **PWA front-end** (`frontend/`): installable web app, works on any phone. On Android, a WhatsApp message can be shared straight to StopPhi.
 2. **Classifier** (`backend/app/model.py`): TF-IDF on words and characters + logistic regression, trained on our own dataset of scam and safe messages in English and French (`data/messages.csv`).
 3. **Red-flag detector** (`backend/app/indicators.py`): finds the tricks scammers use (shortened links, code requests, fake prizes, urgency, "sent by mistake"…).
-4. **Explanation** (`backend/app/explain.py`): an LLM explains the verdict in plain language. Without an API key, a built-in template is used, so the app always works.
+4. **Explanation** (`backend/app/explain.py`): an LLM served by [Adaption](https://adaptionlabs.ai) explains the verdict in plain language. Without an API key, or if the API fails, a built-in template is used, so the app always works.
 
 ## Run it locally
 
@@ -22,9 +22,17 @@ python train.py                 # trains the model from data/messages.csv
 uvicorn app.main:app --reload   # then open http://127.0.0.1:8000
 ```
 
-Optional, for LLM explanations: copy `.env.example`, fill in your key, and export the variables before starting the server.
+Optional, for LLM explanations: copy `backend/.env.example` to `backend/.env` and paste your Adaption API key. `GET /api/health` returns `"llm": true` when the key is set.
 
 Run the tests: `cd backend && pytest`
+
+## Deploy (Render, free plan)
+
+1. On [render.com](https://render.com), choose **New > Blueprint** and select this repository: `render.yaml` sets everything up.
+2. When asked, paste your Adaption API key as `LLM_API_KEY` (it stays in Render, never in Git).
+3. Open the service URL: the PWA and the API are served from the same address.
+
+The free plan sleeps after 15 minutes without traffic; the first visit then takes about a minute.
 
 ## API
 
@@ -49,4 +57,6 @@ Run the tests: `cd backend && pytest`
 
 ## Privacy
 
-StopPhi does not store the messages it analyses.
+StopPhi does not store the messages it analyses. The verdict is computed on our own server.
+To write the explanation, the message text is sent to our LLM provider (Adaption), after phone numbers
+and e-mail addresses are replaced with `[NUMBER]` and `[EMAIL]`. Without an API key, nothing leaves the server.
