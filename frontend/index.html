@@ -35,11 +35,18 @@
             data-i18n-placeholder="placeholder" placeholder="Paste the message here…"></textarea>
           <div class="sheet-tools">
             <button id="paste" type="button" class="btn btn-sheet" data-i18n="paste">Paste</button>
+            <button id="screenshot" type="button" class="btn btn-sheet" data-i18n="screenshot">Screenshot</button>
             <button id="clear" type="button" class="btn btn-sheet" data-i18n="clear" hidden>Clear</button>
           </div>
+          <input id="screenshot-file" type="file" accept="image/*" hidden>
+          <p id="screenshot-hint" class="hint" data-i18n="screenshotHint">Screenshots are read on your device. The first one downloads about 5 MB.</p>
         </div>
         <p id="form-error" class="error" role="alert"></p>
         <p id="form-status" class="status" role="status"></p>
+        <div id="reading" class="reading" hidden>
+          <progress id="reading-progress" max="1" data-i18n-aria="readingProgress" aria-label="Reading the screenshot"></progress>
+          <button id="cancel" type="button" class="btn btn-quiet" data-i18n="cancel">Cancel</button>
+        </div>
         <button id="submit" type="submit" class="btn btn-primary" data-i18n="check">Check message</button>
       </form>
 
@@ -61,8 +68,11 @@
 
       <div class="columns">
         <div class="sheet">
-          <h2 class="sheet-label" data-i18n="messageLabel">The message you checked</h2>
+          <h2 id="message-label" class="sheet-label"></h2>
           <p id="message" class="message"></p>
+          <div class="sheet-tools">
+            <button id="edit" type="button" class="btn btn-sheet" data-i18n="edit">Edit the message</button>
+          </div>
         </div>
         <div class="findings">
           <p id="explanation"></p>

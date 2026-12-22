@@ -1,11 +1,12 @@
 // StopPhi service worker: opens the app instantly and receives messages shared from Android.
 // Change CACHE whenever a file in SHELL changes, so installed apps update at once.
-const CACHE = "stopphi-v8";
+const CACHE = "stopphi-v9";
 const SHARE_CACHE = "stopphi-share"; // same names in js/share.js
-const SHARE_KEY = "/shared-message";
+const SHARED_MESSAGE = "/shared-message";
+const SHARED_IMAGE = "/shared-image";
 const SHELL = [
   "/", "/styles.css", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png",
-  "/app.js", "/js/api.js", "/js/check.js", "/js/examples.js", "/js/highlight.js", "/js/i18n.js", "/js/result.js", "/js/share.js",
+  "/app.js", "/js/api.js", "/js/check.js", "/js/examples.js", "/js/highlight.js", "/js/i18n.js", "/js/ocr.js", "/js/result.js", "/js/share.js",
 ];
 
 self.addEventListener("install", (e) => {
@@ -31,13 +32,16 @@ self.addEventListener("fetch", (e) => {
   // Everything else, including /api/, goes straight to the network.
 });
 
-// A shared message is handed to the page through a local cache: it never reaches
+// A shared message or screenshot is handed to the page through a local cache: it never reaches
 // the server and never appears in a URL or a log.
 async function receiveShare(request) {
   const form = await request.formData();
   const text = ["title", "text", "url"].map((name) => form.get(name)).filter(Boolean).join(" ");
+  const image = form.get("image");
+  await caches.delete(SHARE_CACHE); // an older share that was never opened
   const cache = await caches.open(SHARE_CACHE);
-  await cache.put(SHARE_KEY, new Response(text));
+  await cache.put(SHARED_MESSAGE, new Response(text));
+  if (image?.size) await cache.put(SHARED_IMAGE, new Response(image));
   return new Response(null, { status: 303, headers: { Location: "/?shared=1" } });
 }
 

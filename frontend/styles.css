@@ -61,7 +61,7 @@ footer { padding-block: 20px calc(20px + env(safe-area-inset-bottom, 0px)); bord
 .btn-primary:disabled { background: #1c7c43; color: #fff; cursor: progress; }
 .btn-quiet { min-width: 48px; background: none; border-color: var(--line); color: var(--text); }
 .btn-quiet:hover { background: #17223b; }
-.btn-sheet { flex: 1; background: none; border-color: var(--sheet-line); color: var(--ink); }
+.btn-sheet { flex: 1 1 auto; padding-inline: 8px; background: none; border-color: var(--sheet-line); color: var(--ink); }
 .btn-sheet:hover { background: #e3e8f1; }
 
 /* ---------- Sheet: where the message is pasted, then annotated ---------- */
@@ -75,6 +75,7 @@ footer { padding-block: 20px calc(20px + env(safe-area-inset-bottom, 0px)); bord
 .sheet textarea:focus { outline: none; }
 .sheet:has(textarea:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
 .sheet-tools { display: flex; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #d5dbe6; }
+.hint { margin-top: 10px; color: var(--ink-muted); font-size: .875rem; }
 .message { font-size: var(--size-message); line-height: 1.85; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* ---------- Clue marks ---------- */
@@ -102,6 +103,9 @@ mark .number { min-width: 18px; height: 18px; margin-left: 4px; background: var(
 .status:empty { display: none; }
 .status { margin-top: 12px; color: var(--muted); }
 .result .status, #retry { margin: 0 0 var(--gap); }
+
+.reading { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+progress { flex: 1; min-width: 0; height: 8px; accent-color: var(--green); }
 
 /* While a message is checked, a line reads down the sheet. */
 .is-busy .sheet { position: relative; overflow: hidden; }

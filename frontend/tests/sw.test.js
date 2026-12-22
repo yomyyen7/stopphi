@@ -55,6 +55,16 @@ test("a shared message stays on the device and out of the URL", async () => {
   assert.equal(await sw.stores.get("stopphi-share").get(`${ORIGIN}/shared-message`).text(), "secret message");
 });
 
+test("a shared screenshot stays on the device", async () => {
+  const sw = startWorker();
+  const body = new FormData();
+  body.set("image", new Blob(["pixels"], { type: "image/png" }), "shot.png");
+  const res = await sw.send(new Request(`${ORIGIN}/share`, { method: "POST", body }));
+  assert.equal(res.status, 303);
+  assert.deepEqual(sw.network, []);
+  assert.equal(await sw.stores.get("stopphi-share").get(`${ORIGIN}/shared-image`).text(), "pixels");
+});
+
 test("an old install sharing through the URL does not leak the message", async () => {
   const sw = startWorker();
   const res = await sw.send(new Request(`${ORIGIN}/?text=secret`));

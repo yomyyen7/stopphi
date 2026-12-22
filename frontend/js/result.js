@@ -49,7 +49,7 @@ function clueItems(indicators, order) {
   });
 }
 
-export function renderResult(text, analysis) {
+export function renderResult({ text, analysis, fromScreenshot }) {
   const { verdict, score, indicators, explanation, advice } = analysis;
   const { first, rest } = splitAdvice(advice);
 
@@ -61,6 +61,7 @@ export function renderResult(text, analysis) {
   $("reflex-block").hidden = !rest;
   $("explanation").textContent = explanation;
 
+  $("message-label").textContent = t(fromScreenshot ? "messageLabelScreenshot" : "messageLabel");
   const { segments, order } = annotate(text, indicators.map(({ key }) => key));
   $("message").replaceChildren(...annotatedMessage(segments));
   $("clues").replaceChildren(...clueItems(indicators, order));

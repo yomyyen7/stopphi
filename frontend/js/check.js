@@ -2,19 +2,22 @@
 import { analyze } from "./api.js";
 import { EXAMPLES } from "./examples.js";
 import { applyTexts, getLang, setLang, t } from "./i18n.js";
+import { readScreenshot } from "./ocr.js";
 import { renderResult } from "./result.js";
 
 const MAX_LENGTH = 5000; // same limit as the API
 const SLOW_AFTER = 5000; // then explain that the server is waking up
 const $ = (id) => document.getElementById(id);
 
-let checked = "";      // message shown on the result screen
+let checked = null;    // { text, analysis, fromScreenshot } shown on the result screen
+let fromScreenshot = false; // the text in the form was read from an image
+let reading = null;    // AbortController of the screenshot being read
 let latestRequest = 0; // only the newest answer may be displayed
 let busy = false;
 let failed = false;    // the form offers to try again
 let slowTimer;
 
-const onResultScreen = () => history.state?.screen === "result" && checked !== "";
+const onResultScreen = () => history.state?.screen === "result" && checked !== null;
 
 function showScreen() {
   const result = onResultScreen();
@@ -29,6 +32,7 @@ const say = (place, kind, key) => { $(`${place}-${kind}`).textContent = key ? t(
 
 function drawForm() {
   $("submit").disabled = busy;
+  $("submit").hidden = reading !== null;
   $("submit").textContent = t(busy ? "checking" : failed ? "retry" : "check");
   $("form").classList.toggle("is-busy", busy);
   $("text").readOnly = busy;
@@ -51,6 +55,7 @@ function clearFailure() {
 
 export function setMessage(text) {
   $("text").value = text.slice(0, MAX_LENGTH);
+  fromScreenshot = false;
   clearFailure();
 }
 
@@ -67,8 +72,8 @@ async function run(text, place) {
     const analysis = await analyze(text, getLang());
     if (request !== latestRequest) return;
     settle(place);
-    checked = text;
-    renderResult(text, analysis);
+    checked = { text, analysis, fromScreenshot: place === "form" ? fromScreenshot : checked.fromScreenshot };
+    renderResult(checked);
     if (!onResultScreen()) history.pushState({ screen: "result" }, "");
     if ($("result").hidden) {
       showScreen();
@@ -89,6 +94,47 @@ export function check() {
   say("form", "error", "empty");
   $("text").focus();
 }
+
+// Reads a screenshot, puts its text in the sheet, then checks it like any other message.
+export async function checkScreenshot(file) {
+  setMessage("");
+  const controller = reading = new AbortController();
+  busy = true;
+  drawForm();
+  say("form", "status", "ocrLoading");
+  $("reading-progress").removeAttribute("value");
+  $("reading").hidden = false;
+  let text = "";
+  let problem = "";
+  try {
+    text = await readScreenshot(file, {
+      signal: controller.signal,
+      onProgress: (share) => {
+        if (controller !== reading) return;
+        if (!$("reading-progress").hasAttribute("value")) say("form", "status", "ocrReading");
+        $("reading-progress").value = share;
+      },
+    });
+  } catch (err) {
+    problem = err.kind || "unreadable";
+  }
+  if (controller !== reading) return; // cancelled
+  stopReading();
+  if (problem) return say("form", "error", `error_${problem}`);
+  $("screenshot-hint").hidden = true;
+  setMessage(text);
+  fromScreenshot = true;
+  return check();
+}
+
+function stopReading() {
+  reading?.abort();
+  reading = null;
+  $("reading").hidden = true;
+  settle("form");
+}
+
+const imageIn = (data) => [...(data?.files ?? [])].find((file) => file.type.startsWith("image/"));
 
 function showExamples() {
   $("examples").replaceChildren(...EXAMPLES[getLang()].map(({ title, kind, text }) => {
@@ -123,7 +169,8 @@ function switchLanguage() {
   showLanguage();
   clearFailure();
   // The API writes the explanation, so it is asked again in the new language.
-  if (onResultScreen()) run(checked, "result");
+  if (onResultScreen()) run(checked.text, "result");
+  else if (reading) say("form", "status", $("reading-progress").hasAttribute("value") ? "ocrReading" : "ocrLoading");
   else if (wasBusy) check();
 }
 
@@ -141,14 +188,25 @@ export function startCheck() {
 
   $("form").addEventListener("submit", (e) => { e.preventDefault(); check(); });
   $("text").addEventListener("input", clearFailure);
-  $("retry").addEventListener("click", () => run(checked, "result"));
+  $("screenshot").addEventListener("click", () => $("screenshot-file").click());
+  $("screenshot-file").addEventListener("change", ({ target }) => {
+    if (target.files[0]) checkScreenshot(target.files[0]);
+    target.value = ""; // the same file can be chosen again
+  });
+  $("cancel").addEventListener("click", () => { stopReading(); $("screenshot").focus(); });
+  $("text").addEventListener("paste", (e) => {
+    const image = imageIn(e.clipboardData);
+    if (image && !busy) { e.preventDefault(); checkScreenshot(image); }
+  });
+  $("retry").addEventListener("click", () => run(checked.text, "result"));
   $("paste").addEventListener("click", pasteFromClipboard);
   $("clear").addEventListener("click", () => { setMessage(""); $("text").focus(); });
   $("lang").addEventListener("click", switchLanguage);
   $("again").addEventListener("click", () => { setMessage(""); history.back(); });
+  $("edit").addEventListener("click", () => history.back());
   window.addEventListener("popstate", () => {
     latestRequest++; // an answer still on its way must not reopen the result
-    settle("form");
+    stopReading();
     settle("result");
     showScreen();
     if (!onResultScreen()) $("text").focus({ preventScroll: true });
