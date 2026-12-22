@@ -99,6 +99,18 @@ mark .number { min-width: 18px; height: 18px; margin-left: 4px; background: var(
 .error:empty { display: none; }
 .error { margin-top: 12px; padding-left: 12px; border-left: 4px solid #ef4444; color: #fecaca; }
 
+.status:empty { display: none; }
+.status { margin-top: 12px; color: var(--muted); }
+.result .status, #retry { margin: 0 0 var(--gap); }
+
+/* While a message is checked, a line reads down the sheet. */
+.is-busy .sheet { position: relative; overflow: hidden; }
+.is-busy .sheet::after {
+  content: ""; position: absolute; inset: 0; border-bottom: 3px solid var(--green);
+  transform: translateY(-100%); animation: read-sheet 1.4s ease-in-out infinite;
+}
+@keyframes read-sheet { to { transform: none; } }
+
 /* ---------- Home ---------- */
 .intro h1 { font-size: var(--size-title); }
 .intro p { max-width: 46ch; margin: 12px 0 var(--gap); color: var(--muted); }

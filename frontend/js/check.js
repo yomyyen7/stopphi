@@ -5,10 +5,14 @@ import { applyTexts, getLang, setLang, t } from "./i18n.js";
 import { renderResult } from "./result.js";
 
 const MAX_LENGTH = 5000; // same limit as the API
+const SLOW_AFTER = 5000; // then explain that the server is waking up
 const $ = (id) => document.getElementById(id);
 
 let checked = "";      // message shown on the result screen
 let latestRequest = 0; // only the newest answer may be displayed
+let busy = false;
+let failed = false;    // the form offers to try again
+let slowTimer;
 
 const onResultScreen = () => history.state?.screen === "result" && checked !== "";
 
@@ -19,27 +23,50 @@ function showScreen() {
   window.scrollTo(0, 0);
 }
 
-function setBusy(busy) {
+// Two places can wait for an answer: the form ("form") and the result being translated ("result").
+// Each has its own status and error lines, named after it.
+const say = (place, kind, key) => { $(`${place}-${kind}`).textContent = key ? t(key) : ""; };
+
+function drawForm() {
   $("submit").disabled = busy;
-  $("submit").textContent = t(busy ? "checking" : "check");
+  $("submit").textContent = t(busy ? "checking" : failed ? "retry" : "check");
+  $("form").classList.toggle("is-busy", busy);
   $("text").readOnly = busy;
-  $("paste").disabled = $("clear").disabled = busy;
-  for (const button of $("examples").querySelectorAll("button")) button.disabled = busy;
+  $("clear").hidden = $("text").value === "";
+  for (const button of $("home").querySelectorAll(".btn-sheet, .example")) button.disabled = busy;
+}
+
+function settle(place) {
+  clearTimeout(slowTimer);
+  busy = false;
+  say(place, "status");
+  drawForm();
+}
+
+function clearFailure() {
+  failed = false;
+  say("form", "error");
+  drawForm();
 }
 
 export function setMessage(text) {
   $("text").value = text.slice(0, MAX_LENGTH);
-  $("clear").hidden = $("text").value === "";
-  $("form-error").textContent = "";
+  clearFailure();
 }
 
-async function run(text, errorId) {
+async function run(text, place) {
   const request = ++latestRequest;
-  $(errorId).textContent = "";
-  setBusy(true);
+  clearTimeout(slowTimer);
+  slowTimer = setTimeout(() => say(place, "status", "waking"), SLOW_AFTER);
+  busy = true;
+  failed = false;
+  $("retry").hidden = true;
+  say(place, "error");
+  drawForm();
   try {
     const analysis = await analyze(text, getLang());
     if (request !== latestRequest) return;
+    settle(place);
     checked = text;
     renderResult(text, analysis);
     if (!onResultScreen()) history.pushState({ screen: "result" }, "");
@@ -47,17 +74,19 @@ async function run(text, errorId) {
       showScreen();
       $("verdict").focus({ preventScroll: true });
     }
-  } catch {
-    if (request === latestRequest) $(errorId).textContent = t("error");
-  } finally {
-    if (request === latestRequest) setBusy(false);
+  } catch (err) {
+    if (request !== latestRequest) return;
+    failed = place === "form";
+    settle(place);
+    say(place, "error", `error_${err.kind || "server"}`);
+    $("retry").hidden = place !== "result";
   }
 }
 
 export function check() {
   const text = $("text").value.trim();
-  if (text) return run(text, "form-error");
-  $("form-error").textContent = t("empty");
+  if (text) return run(text, "form");
+  say("form", "error", "empty");
   $("text").focus();
 }
 
@@ -83,25 +112,26 @@ async function pasteFromClipboard() {
   try {
     setMessage(await navigator.clipboard.readText());
   } catch {
-    $("form-error").textContent = t("pasteBlocked");
+    say("form", "error", "pasteBlocked");
   }
   $("text").focus();
 }
 
 function switchLanguage() {
-  const busy = $("submit").disabled;
+  const wasBusy = busy;
   setLang(getLang() === "en" ? "fr" : "en");
   showLanguage();
-  $("form-error").textContent = "";
+  clearFailure();
   // The API writes the explanation, so it is asked again in the new language.
-  if (onResultScreen()) run(checked, "result-error");
-  else if (busy) check();
+  if (onResultScreen()) run(checked, "result");
+  else if (wasBusy) check();
 }
 
 function showLanguage() {
   applyTexts();
   $("lang").textContent = getLang() === "en" ? "FR" : "EN";
   showExamples();
+  drawForm();
 }
 
 export function startCheck() {
@@ -110,17 +140,16 @@ export function startCheck() {
   setMessage($("text").value); // some browsers restore the text on reload
 
   $("form").addEventListener("submit", (e) => { e.preventDefault(); check(); });
-  $("text").addEventListener("input", () => {
-    $("clear").hidden = $("text").value === "";
-    $("form-error").textContent = "";
-  });
+  $("text").addEventListener("input", clearFailure);
+  $("retry").addEventListener("click", () => run(checked, "result"));
   $("paste").addEventListener("click", pasteFromClipboard);
   $("clear").addEventListener("click", () => { setMessage(""); $("text").focus(); });
   $("lang").addEventListener("click", switchLanguage);
   $("again").addEventListener("click", () => { setMessage(""); history.back(); });
   window.addEventListener("popstate", () => {
     latestRequest++; // an answer still on its way must not reopen the result
-    setBusy(false);
+    settle("form");
+    settle("result");
     showScreen();
     if (!onResultScreen()) $("text").focus({ preventScroll: true });
   });

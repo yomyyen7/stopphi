@@ -1,6 +1,6 @@
 // StopPhi service worker: opens the app instantly and receives messages shared from Android.
 // Change CACHE whenever a file in SHELL changes, so installed apps update at once.
-const CACHE = "stopphi-v7";
+const CACHE = "stopphi-v8";
 const SHARE_CACHE = "stopphi-share"; // same names in js/share.js
 const SHARE_KEY = "/shared-message";
 const SHELL = [
