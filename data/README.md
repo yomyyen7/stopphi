@@ -7,12 +7,14 @@
 | `text` | the message | Mask every phone number and name: `07XXXXXXXX`, `[NAME]` |
 | `label` | `scam` or `safe` | |
 | `lang` | `en` or `fr` | |
-| `source` | `seed`, `team`, `plcc`, `public` | where the example comes from |
+| `source` | `synthetic`, `team`, `plcc`, `public` | where the example comes from |
 
-The `seed` rows are a small starter set written by the team so the app works from day one.
-Replace and extend them with real examples (`team`), examples published by the PLCC (`plcc`)
-and public SMS datasets (`public`). Aim for at least 100 scam and 100 safe messages,
-in both English and French.
+`synthetic` means the message was written or generated for the project; it must never be
+presented as a message actually received. `team` means a real message supplied by the team
+with consent. `plcc` and `public` identify published examples or public datasets. Always
+keep the provenance honest. Synthetic messages may be used for training, but the unseen
+evaluation set must contain real messages only. Aim for at least 100 scam and 100 safe
+messages, in both English and French.
 
 After editing the file, retrain the model from the `backend` folder:
 

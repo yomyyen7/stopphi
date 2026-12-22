@@ -17,6 +17,9 @@ URL = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8000/api/analyze"
 with TEST_FILE.open(encoding="utf-8", newline="") as handle:
     tests = list(csv.DictReader(handle))
 
+if any(row.get("source") == "synthetic" for row in tests):
+    raise SystemExit("R4 requires real unseen messages; synthetic test rows are not allowed.")
+
 results = []
 for index, row in enumerate(tests, start=1):
     payload = json.dumps({"text": row["text"], "lang": row["lang"]}).encode("utf-8")
