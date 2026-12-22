@@ -14,37 +14,55 @@
   <script type="module" src="app.js"></script>
 </head>
 <body>
+  <svg hidden>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.3 8-8 9-4.7-1-8-4.4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.5 15a6 6 0 1 1 7 0c-.6.5-.7 1.2-.7 3H9.2c0-1.8-.1-2.5-.7-3z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18z"/></symbol>
+    <symbol id="i-paste" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H5v16h14V5h-3"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 3 3 4-4 5 5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 6v8M12 18.5v.01"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M13.5 7.5l3 3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.3 1.3"/><path d="M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.3-1.3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M4 20h16"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M15 8l3 3"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="1"/><path d="M3 7h18v4H3zM12 7v14M12 7C8 7 7 3 9.5 3S12 7 12 7s0-4 2.5-4S16 7 12 7z"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4"/><path d="M4 9h10a5.5 5.5 0 0 1 0 11H9"/></symbol>
+    <symbol id="i-money" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 12v.01M17.5 12v.01"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3C10 21 3 14 3 6a3 3 0 0 1 3-3z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
+    <symbol id="i-model" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.7a3.5 3.5 0 0 1 0 6.6M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4M12 17v.01"/></symbol>
+  </svg>
+
   <a id="skip" class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
   <header class="top">
     <div class="brand"><img src="icons/icon-192.png" alt="" width="36" height="36">StopPhi</div>
-    <nav id="nav" tabindex="-1" data-i18n-aria="navLabel" aria-label="Main">
-      <a href="#/" data-screen="home" data-i18n="navCheck">Check</a>
-      <a href="#/history" data-screen="history" data-i18n="navHistory">History</a>
-      <a href="#/how" data-screen="how" data-i18n="navHow">How it works</a>
-    </nav>
-    <button id="lang" class="btn btn-quiet" type="button" data-i18n-aria="switchLang" aria-label="Passer en français">FR</button>
+    <button id="lang" class="btn btn-quiet" type="button" data-i18n-aria="switchLang" aria-label="Passer en français"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span id="lang-code">FR</span></button>
   </header>
 
   <main id="main" tabindex="-1">
-    <section id="home" class="home">
-      <div class="intro">
-        <h1 data-i18n="title">Is this message a scam?</h1>
-        <p data-i18n="subtitle">Paste an SMS or WhatsApp message. You’ll see what gives it away, and what to do next.</p>
-      </div>
-
+    <section id="home" hidden>
+      <h1 data-i18n="title">Is it a scam?</h1>
       <form id="form" novalidate>
-        <div class="sheet">
-          <label for="text" class="sheet-label" data-i18n="label">Message to check</label>
+        <div class="card composer">
+          <label for="text" class="visually-hidden" data-i18n="label">Message to check</label>
           <textarea id="text" rows="5" maxlength="5000" aria-describedby="form-error"
-            data-i18n-placeholder="placeholder" placeholder="Paste the message here…"></textarea>
-          <div class="sheet-tools">
-            <button id="paste" type="button" class="btn btn-sheet" data-i18n="paste">Paste</button>
-            <button id="screenshot" type="button" class="btn btn-sheet" data-i18n="screenshot">Screenshot</button>
-            <button id="clear" type="button" class="btn btn-sheet" data-i18n="clear" hidden>Clear</button>
+            data-i18n-placeholder="placeholder" placeholder="Paste a suspicious message…"></textarea>
+          <div class="tools">
+            <button id="paste" type="button" class="tool"><svg class="icon" aria-hidden="true"><use href="#i-paste"/></svg><span data-i18n="paste">Paste</span></button>
+            <button id="screenshot" type="button" class="tool"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span data-i18n="screenshot">Screenshot</span></button>
+            <button id="clear" type="button" class="tool tool-end" data-i18n-aria="clear" aria-label="Clear" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
           </div>
           <input id="screenshot-file" type="file" accept="image/*" hidden>
-          <p id="screenshot-hint" class="hint" data-i18n="screenshotHint">Screenshots are read on your device. The first one downloads about 5 MB.</p>
         </div>
         <p id="form-error" class="error" role="alert"></p>
         <p id="form-status" class="status" role="status"></p>
@@ -52,94 +70,93 @@
           <progress id="reading-progress" max="1" data-i18n-aria="readingProgress" aria-label="Reading the screenshot"></progress>
           <button id="cancel" type="button" class="btn btn-quiet" data-i18n="cancel">Cancel</button>
         </div>
-        <button id="submit" type="submit" class="btn btn-primary" data-i18n="check">Check message</button>
+        <button id="submit" type="submit" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span id="submit-label">Check</span></button>
       </form>
-
-      <div class="examples">
-        <h2 data-i18n="examples">No message at hand? Try one of these</h2>
-        <ul id="examples"></ul>
-      </div>
+      <h2 data-i18n="examples">Try an example</h2>
+      <ul id="examples" class="examples"></ul>
+      <a class="note" href="#/how"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="privacyNote">Not stored. Explained by Adaption AI.</span></a>
     </section>
 
-    <section id="result" class="result" aria-labelledby="verdict" hidden>
+    <section id="result" aria-labelledby="verdict" hidden>
       <div class="verdict">
-        <h1 id="verdict" tabindex="-1"></h1>
-        <p class="score"><b id="score"></b> <span data-i18n="scamRisk">scam risk</span></p>
+        <div class="ring" aria-hidden="true">
+          <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="35"/><circle id="ring" cx="40" cy="40" r="35" pathLength="100"/></svg>
+          <svg class="icon"><use id="verdict-icon" href="#i-shield"/></svg>
+        </div>
+        <div>
+          <h1 id="verdict" tabindex="-1"></h1>
+          <p><b id="score"></b> <span data-i18n="scamRisk">scam risk</span></p>
+        </div>
       </div>
       <p id="action" class="action"></p>
       <p id="result-error" class="error" role="alert"></p>
       <p id="result-status" class="status" role="status"></p>
       <button id="retry" type="button" class="btn btn-quiet" data-i18n="retry" hidden>Try again</button>
 
-      <div class="columns">
-        <div class="sheet">
-          <h2 id="message-label" class="sheet-label"></h2>
-          <p id="message" class="message"></p>
-          <div class="sheet-tools">
-            <button id="edit" type="button" class="btn btn-sheet" data-i18n="edit">Edit the message</button>
-          </div>
+      <div class="card">
+        <div class="card-head">
+          <h2 id="message-label"></h2>
+          <button id="edit" type="button" class="tool" data-i18n-aria="edit" aria-label="Edit the message"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></button>
         </div>
-        <div class="findings">
-          <p id="explanation"></p>
-          <div>
-            <h2 id="clues-title"></h2>
-            <ol id="clues" class="clues"></ol>
-            <p id="no-clue"></p>
-          </div>
-          <div id="reflex-block" class="reflex">
-            <h2 data-i18n="reflex">Right reflex</h2>
-            <p id="reflex"></p>
-          </div>
-          <button id="again" type="button" class="btn btn-primary" data-i18n="again">Check another message</button>
-        </div>
+        <p id="message" class="message"></p>
       </div>
+      <p id="explanation" class="explanation"></p>
+
+      <h2 id="clues-title"></h2>
+      <ul id="clues" class="rows"></ul>
+      <p id="no-clue" class="muted"></p>
+
+      <div id="reflex-block" class="card reflex">
+        <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+        <div><h2 data-i18n="reflex">Right reflex</h2><p id="reflex"></p></div>
+      </div>
+      <button id="again" type="button" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="again">New check</span></button>
     </section>
 
-    <section id="history" class="page" hidden>
-      <h1 id="history-title" tabindex="-1" data-i18n="historyTitle">Your last checks</h1>
-      <div id="history-off">
-        <p data-i18n="historyOff">History is off. Turn it on to keep your last ten checks, messages included, in this browser. They are never sent anywhere, and turning it off deletes them.</p>
+    <section id="history" hidden>
+      <h1 id="history-title" tabindex="-1" data-i18n="historyTitle">History</h1>
+      <div id="history-off" class="blank">
+        <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+        <p data-i18n="historyOff">Keep your last ten messages and results, on this device only.</p>
         <p id="history-error" class="error" role="alert"></p>
-        <button id="history-enable" type="button" class="btn btn-primary" data-i18n="historyEnable">Turn on history</button>
+        <button id="history-enable" type="button" class="btn btn-primary" data-i18n="historyEnable">Turn on</button>
       </div>
       <div id="history-on" hidden>
-        <p id="history-empty" data-i18n="historyEmpty">Nothing here yet. Your next check will appear in this list.</p>
+        <div id="history-empty" class="blank"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><p data-i18n="historyEmpty">Your next check will appear here.</p></div>
         <ul id="history-list"></ul>
-        <button id="history-disable" type="button" class="btn btn-quiet" data-i18n="historyDisable">Turn off and delete all</button>
+        <button id="history-disable" type="button" class="btn btn-quiet"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg><span data-i18n="historyDisable">Turn off and delete all</span></button>
       </div>
     </section>
 
-    <section id="how" class="page" hidden>
-      <h1 id="how-title" tabindex="-1" data-i18n="howTitle">How StopPhi decides</h1>
-      <ol class="steps">
-        <li><h2 data-i18n="howModelTitle">A model compares the wording</h2><p data-i18n="howModel">We trained it on scam and everyday messages in English and French. It gives the scam risk: 70% or more is a scam, 40% or more is suspicious.</p></li>
-        <li><h2 data-i18n="howCluesTitle">Rules look for known tricks</h2><p data-i18n="howClues">Hidden links, requests for a code, fake prizes, pressure, “sent by mistake”. Two strong ones together are enough to call it a scam. They are the marks you see in the message.</p></li>
-        <li><h2 data-i18n="howExplainTitle">An AI writes the explanation</h2><p data-i18n="howExplain">It puts the result into plain words but does not choose the verdict. If it is unavailable, StopPhi uses its own text.</p></li>
+    <section id="how" hidden>
+      <h1 id="how-title" tabindex="-1" data-i18n="howTitle">Guide</h1>
+      <h2 data-i18n="howStepsTitle">How it works</h2>
+      <ol class="rows">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-model"/></svg><div><h3 data-i18n="howModelTitle">Compare</h3><p data-i18n="howModel">A model trained on scam and everyday messages gives the risk.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><div><h3 data-i18n="howCluesTitle">Spot</h3><p data-i18n="howClues">Rules find links, code requests and fake prizes.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><div><h3 data-i18n="howExplainTitle">Explain</h3><p data-i18n="howExplain">An AI puts the result into plain words.</p></div></li>
       </ol>
-      <div class="limits"><h2 data-i18n="limitsTitle">It can be wrong</h2><p data-i18n="limits">“Looks safe” means no strong sign was found, not that the message is safe. If in doubt, call the company on a number you already know.</p></div>
-      <div class="lists">
-        <div>
-        <h2 data-i18n="habitsTitle">Four habits that protect you</h2>
-        <ul>
-          <li data-i18n="habitCode">Never share a code or PIN, even with someone who says they work for your operator.</li>
-          <li data-i18n="habitBalance">Money “sent by mistake”? Check your balance in the official app before doing anything.</li>
-          <li data-i18n="habitApp">Install apps only from the official store, never from a link in a message.</li>
-          <li data-i18n="habitTime">Pressed to act now? Stop, and talk to someone you trust first.</li>
-        </ul>
-        </div>
-        <div>
-        <h2 data-i18n="privacyTitle">What happens to your message</h2>
-        <ul>
-          <li data-i18n="privacyServer">It is sent to our server to be checked, and is not stored there.</li>
-          <li data-i18n="privacyAi">For the explanation, the text goes to our AI provider, Adaption, with phone numbers and e‑mails hidden.</li>
-          <li data-i18n="privacyImage">Screenshots are read on your device. Only their text is sent.</li>
-          <li data-i18n="privacyHistory">History is off by default and stays in this browser.</li>
-        </ul>
-        </div>
-      </div>
+      <p class="card limits"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><span data-i18n="limits">StopPhi can be wrong. If in doubt, call the company on a number you know.</span></p>
+      <h2 data-i18n="habitsTitle">Stay safe</h2>
+      <ul class="rows">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg><span data-i18n="habitCode">Never share a code or PIN.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-money"/></svg><span data-i18n="habitBalance">Check your balance in the official app.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="habitApp">Install apps from the official store only.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg><span data-i18n="habitTime">Feeling rushed? Stop and ask someone.</span></li>
+      </ul>
+      <h2 data-i18n="privacyTitle">Your privacy</h2>
+      <ul class="rows">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="privacyServer">Messages are not stored on our server.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="privacyAi">Adaption, our AI provider, gets the text to explain it. Phone numbers and e‑mails are hidden first.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span data-i18n="privacyImage">Screenshots are read on your device.</span></li>
+      </ul>
     </section>
   </main>
 
-  <footer data-i18n="footer">StopPhi does not store your messages. To explain a verdict, the text (with phone numbers and e‑mails hidden) is sent to our AI provider, Adaption. Built for ForgeHacks 2026.</footer>
+  <nav id="nav" tabindex="-1" data-i18n-aria="navLabel" aria-label="Main">
+    <a href="#/" data-screen="home"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="navCheck">Check</span></a>
+    <a href="#/history" data-screen="history"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="navHistory">History</span></a>
+    <a href="#/how" data-screen="how"><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span data-i18n="navHow">Guide</span></a>
+  </nav>
 </body>
 </html>

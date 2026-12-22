@@ -4,6 +4,7 @@ import { EXAMPLES } from "./examples.js";
 import { rememberCheck } from "./history.js";
 import { renderHistory, startHistory } from "./history-view.js";
 import { applyTexts, getLang, setLang, t } from "./i18n.js";
+import { icon } from "./icons.js";
 import { readScreenshot } from "./ocr.js";
 import { renderResult } from "./result.js";
 
@@ -77,11 +78,11 @@ const say = (place, kind, key) => { $(`${place}-${kind}`).textContent = key ? t(
 function drawForm() {
   $("submit").disabled = busy;
   $("submit").hidden = reading !== null;
-  $("submit").textContent = t(busy ? "checking" : failed ? "retry" : "check");
+  $("submit-label").textContent = t(busy ? "checking" : failed ? "retry" : "check");
   $("form").classList.toggle("is-busy", busy);
   $("text").readOnly = busy;
   $("clear").hidden = $("text").value === "";
-  for (const button of $("home").querySelectorAll(".btn-sheet, .example")) button.disabled = busy;
+  for (const button of $("home").querySelectorAll(".tool, .example")) button.disabled = busy;
 }
 
 function settle(place) {
@@ -162,7 +163,6 @@ export async function checkScreenshot(file) {
   if (controller !== reading) return; // cancelled
   stopReading();
   if (problem) return say("form", "error", `error_${problem}`);
-  $("screenshot-hint").hidden = true;
   setMessage(text);
   fromScreenshot = true;
   return check();
@@ -178,16 +178,13 @@ function stopReading() {
 const imageIn = (data) => [...(data?.files ?? [])].find((file) => file.type.startsWith("image/"));
 
 function showExamples() {
-  $("examples").replaceChildren(...EXAMPLES[getLang()].map(({ title, kind, text }) => {
+  $("examples").replaceChildren(...EXAMPLES[getLang()].map(({ icon: name, title, text }) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "example";
     const label = document.createElement("span");
     label.textContent = title;
-    const tag = document.createElement("span");
-    tag.className = "example-kind";
-    tag.textContent = kind;
-    button.append(label, " ", tag);
+    button.append(icon(name), label);
     button.addEventListener("click", () => { setMessage(text); check(); });
     const item = document.createElement("li");
     item.append(button);
@@ -217,7 +214,7 @@ function switchLanguage() {
 
 function showLanguage() {
   applyTexts();
-  $("lang").textContent = getLang() === "en" ? "FR" : "EN";
+  $("lang-code").textContent = getLang() === "en" ? "FR" : "EN";
   showExamples();
   drawForm();
 }

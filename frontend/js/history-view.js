@@ -1,6 +1,7 @@
 // Draws the History screen. `open` is called with the check the user wants to see again.
 import { disableHistory, enableHistory, forgetCheck, historyEnabled, listChecks } from "./history.js";
 import { getLang, t } from "./i18n.js";
+import { icon, VERDICT_ICONS } from "./icons.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -13,21 +14,23 @@ function row(check, open) {
   const show = document.createElement("button");
   show.type = "button";
   show.className = "past-open";
-  const verdict = document.createElement("b");
-  verdict.textContent = t(`verdict_${analysis.verdict}`);
-  const when = document.createElement("time");
-  when.dateTime = new Date(date).toISOString();
-  when.textContent = new Date(date).toLocaleString(getLang(), { dateStyle: "medium", timeStyle: "short" });
   const extract = document.createElement("span");
   extract.className = "past-text";
   extract.textContent = text;
-  show.append(verdict, " ", when, " ", extract);
+  const meta = document.createElement("span");
+  meta.className = "past-meta";
+  const when = new Date(date).toLocaleString(getLang(), { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+  meta.textContent = `${t(`verdict_${analysis.verdict}`)} · ${when}`;
+  const body = document.createElement("span");
+  body.className = "past-body";
+  body.append(extract, " ", meta);
+  show.append(icon(VERDICT_ICONS[analysis.verdict]), body);
   show.addEventListener("click", () => open(check));
 
   const remove = document.createElement("button");
   remove.type = "button";
-  remove.className = "btn btn-quiet";
-  remove.textContent = t("delete");
+  remove.className = "tool";
+  remove.append(icon("trash"));
   remove.setAttribute("aria-label", `${t("delete")}: ${text.slice(0, 60)}`);
   remove.addEventListener("click", () => {
     forgetCheck(date);

@@ -7,6 +7,15 @@ Donner à StopPhi le niveau d'un vrai produit pour le jury ForgeHacks et pour un
 qui doute d'un message. L'utilisateur ne reçoit pas seulement un verdict : il voit, dans son propre
 message, ce qui trahit l'arnaque.
 
+## Révision du 22 décembre (demande d'Albert) : prioritaire sur la suite du document
+- Vraie appli mobile : une seule colonne (480 px au plus), barre d'onglets à icônes en bas, aussi sur ordinateur.
+- La feuille claire est abandonnée : le message est dans une carte sombre de la charte.
+- Moins de texte, plus d'icônes. Chaque indice a son icône, la même dans le message et dans la liste
+  (elle remplace les numéros). Le poids de l'OCR (5 Mo) s'affiche pendant le téléchargement, annulable.
+- Couleurs complémentaires : fonds bleus et accent abricot `#ffb27d` pour les icônes et l'onglet actif.
+  Le vert reste réservé à l'action et au bon réflexe ; rouge et jaune, aux verdicts.
+- L'explication intégrée, qui répète le verdict, est masquée ; celle rédigée par l'IA est affichée.
+
 ## Objectifs
 - Verdict, action à faire et preuves compris en quelques secondes, à 360 px comme sur ordinateur.
 - Tâches A2 à A8 couvertes, en anglais (par défaut) et en français.
