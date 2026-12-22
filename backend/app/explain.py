@@ -1,7 +1,7 @@
 """Plain-language explanation of a verdict.
 
-If LLM_API_KEY is set, an LLM writes the explanation (any OpenAI-compatible
-chat API: Groq, Gemini's OpenAI-compatible endpoint, etc.).
+If LLM_API_KEY is set, an LLM writes the explanation. Any OpenAI-compatible
+chat completions API works; the default is Adaption (api.prod.adaptionlabs.ai).
 Otherwise a built-in template is used, so the app always works.
 """
 import os
@@ -10,9 +10,15 @@ import httpx
 
 from .indicators import Indicator
 
-LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1")
+LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://api.prod.adaptionlabs.ai/api/v1").rstrip("/")
 LLM_API_KEY = os.getenv("LLM_API_KEY", "")
-LLM_MODEL = os.getenv("LLM_MODEL", "llama-3.1-8b-instant")
+LLM_MODEL = os.getenv("LLM_MODEL", "gemma-4-31b-it")
+# Fast answers: no reasoning step (supported by Adaption). Set to "" to omit.
+LLM_REASONING_EFFORT = os.getenv("LLM_REASONING_EFFORT", "none")
+
+
+def llm_enabled() -> bool:
+    return bool(LLM_API_KEY)
 
 ADVICE = {
     "scam": {
@@ -57,12 +63,20 @@ def llm_explanation(text: str, verdict: str, indicators: list[Indicator], lang: 
         f"In {language}, explain to a non-technical person in 2 short sentences why this verdict makes sense. "
         "Be concrete, mention the tricks used if any. No markdown, no greeting."
     )
+    payload = {
+        "model": LLM_MODEL,
+        "messages": [{"role": "user", "content": prompt}],
+        "temperature": 0.2,
+        "max_tokens": 200,
+    }
+    if LLM_REASONING_EFFORT:
+        payload["reasoning_effort"] = LLM_REASONING_EFFORT
     try:
         r = httpx.post(
             f"{LLM_BASE_URL}/chat/completions",
             headers={"Authorization": f"Bearer {LLM_API_KEY}"},
-            json={"model": LLM_MODEL, "messages": [{"role": "user", "content": prompt}], "temperature": 0.2, "max_tokens": 160},
-            timeout=12,
+            json=payload,
+            timeout=15,
         )
         r.raise_for_status()
         return r.json()["choices"][0]["message"]["content"].strip()
