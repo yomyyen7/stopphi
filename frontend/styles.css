@@ -38,7 +38,8 @@ h2 { margin: 28px 0 8px; font-size: 1rem; font-weight: 700; color: var(--muted);
 h3 { font-size: 1rem; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 [tabindex="-1"]:focus { outline: none; }
-.icon { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Soft icons: rounded shapes, thin line, light fill (the fill is set in index.html). */
+.icon { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .muted { color: var(--muted); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 16px; top: -80px; z-index: 3; background: var(--green); color: var(--on-green); padding: 12px 16px; font-weight: 700; }
@@ -64,6 +65,23 @@ nav a[aria-current] { color: var(--text); }
 nav a[aria-current] .icon { background: var(--raised); color: var(--accent); }
 nav a:focus-visible { outline-offset: -4px; }
 
+/* Install panel, just above the tab bar. */
+.install {
+  position: fixed; z-index: 2; inset: auto 12px calc(var(--nav) + 12px + env(safe-area-inset-bottom, 0px)); max-width: calc(var(--column) - 24px); margin: 0 auto;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 12px;
+  background: #1a2540; border-color: #3a4c74; box-shadow: 0 12px 32px rgb(0 0 0 / .5); animation: slide-up .3s ease-out;
+}
+@keyframes slide-up { from { opacity: 0; transform: translateY(24px); } }
+.install img { border-radius: 14px; }
+main:has(#result:not([hidden])) ~ .install { display: none; } /* never over a verdict */
+.install h2 { color: var(--text); font-size: 1.0625rem; }
+.install p { color: var(--muted); }
+.install li { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.install li .icon { color: var(--accent); }
+.install .tool { align-self: start; margin: -8px -8px 0 0; }
+.install .btn { grid-column: 1 / -1; min-height: 48px; margin-top: 12px; }
+#install-guide { width: 100%; margin-top: 16px; }
+
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 14px;
@@ -86,7 +104,7 @@ nav a:focus-visible { outline-offset: -4px; }
 .card h2 { margin: 0; }
 .rows li { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 8px 0; }
 .rows li + li { border-top: 1px solid var(--line); }
-.rows .icon { box-sizing: content-box; padding: 9px; border-radius: 12px; background: var(--raised); color: var(--accent); }
+.rows .icon { box-sizing: content-box; padding: 9px; border-radius: 15px; background: var(--raised); color: var(--accent); }
 .rows p { color: var(--muted); }
 
 /* ---------- Check ---------- */
@@ -139,7 +157,7 @@ progress { flex: 1; min-width: 0; height: 8px; accent-color: var(--green); }
 .ring circle { fill: none; stroke: #1a2540; stroke-width: 7; }
 .ring circle + circle { stroke: var(--v); stroke-linecap: round; animation: fill-ring .6s ease-out; }
 @keyframes fill-ring { from { stroke-dasharray: 0 100; } }
-.ring .icon { width: 34px; height: 34px; stroke-width: 2.5; }
+.ring .icon { width: 38px; height: 38px; stroke-width: 2.25; }
 .action { margin: 18px 0 16px; font-size: 1.1875rem; font-weight: 700; line-height: 1.35; }
 .card-head { display: flex; align-items: center; justify-content: space-between; margin: -8px -8px 0 0; }
 .message { font-size: 1.0625rem; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -151,7 +169,7 @@ mark {
 }
 @keyframes mark-in { from { background-size: 0 100%; } }
 .keep-together { white-space: nowrap; }
-mark .icon { width: 15px; height: 15px; margin-left: 5px; vertical-align: -2px; color: var(--v-text); stroke-width: 2.5; }
+mark .icon { width: 15px; height: 15px; margin-left: 5px; vertical-align: -2px; color: var(--v-text); stroke-width: 2.25; }
 .explanation { margin-top: 16px; }
 .clue .icon { background: var(--v-mark); color: var(--v-text); }
 .reflex { display: flex; gap: 14px; margin-top: 24px; }
@@ -164,7 +182,7 @@ mark .icon { width: 15px; height: 15px; margin-left: 5px; vertical-align: -2px; 
 #history-list { margin: 12px 0 24px; }
 .past { display: flex; align-items: center; gap: 4px; border-bottom: 1px solid var(--line); }
 .past-open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 8px 0; background: none; border: 0; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
-.past-open > .icon { box-sizing: content-box; padding: 9px; border-radius: 12px; background: var(--v-mark); color: var(--v-text); }
+.past-open > .icon { box-sizing: content-box; padding: 9px; border-radius: 15px; background: var(--v-mark); color: var(--v-text); }
 .past-body { min-width: 0; }
 .past-text { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .past-meta { display: block; color: var(--muted); font-size: .875rem; }

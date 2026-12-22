@@ -1,12 +1,12 @@
 // StopPhi service worker: opens the app instantly and receives messages shared from Android.
 // Change CACHE whenever a file in SHELL changes, so installed apps update at once.
-const CACHE = "stopphi-v12";
+const CACHE = "stopphi-v13";
 const SHARE_CACHE = "stopphi-share"; // same names in js/share.js
 const SHARED_MESSAGE = "/shared-message";
 const SHARED_IMAGE = "/shared-image";
 const SHELL = [
   "/", "/styles.css", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png",
-  "/app.js", "/js/api.js", "/js/check.js", "/js/examples.js", "/js/highlight.js", "/js/history.js", "/js/history-view.js", "/js/i18n.js", "/js/icons.js", "/js/ocr.js", "/js/result.js", "/js/share.js",
+  "/app.js", "/js/api.js", "/js/check.js", "/js/examples.js", "/js/highlight.js", "/js/history.js", "/js/history-view.js", "/js/i18n.js", "/js/icons.js", "/js/install.js", "/js/ocr.js", "/js/result.js", "/js/share.js",
 ];
 
 self.addEventListener("install", (e) => {

@@ -2,6 +2,7 @@
   "name": "StopPhi: AI scam detector",
   "short_name": "StopPhi",
   "description": "Stop scams before you send. Check suspicious SMS and WhatsApp messages in seconds.",
+  "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -27,6 +28,22 @@
       "purpose": "maskable"
     }
   ],
+  "screenshots": [
+    {
+      "src": "screens/check.png",
+      "sizes": "720x1480",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Paste a message or use a screenshot"
+    },
+    {
+      "src": "screens/result.png",
+      "sizes": "720x1480",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "See what gives the scam away"
+    }
+  ],
   "share_target": {
     "action": "/share",
     "method": "POST",
@@ -35,7 +52,14 @@
       "title": "title",
       "text": "text",
       "url": "url",
-      "files": [{ "name": "image", "accept": ["image/*"] }]
+      "files": [
+        {
+          "name": "image",
+          "accept": [
+            "image/*"
+          ]
+        }
+      ]
     }
   }
 }

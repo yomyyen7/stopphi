@@ -1,9 +1,11 @@
 // StopPhi PWA entry point.
 import { check, checkScreenshot, setMessage, startCheck } from "./js/check.js";
+import { startInstall } from "./js/install.js";
 import { takeShared } from "./js/share.js";
 
 const shared = takeShared().catch(() => ({})); // storage blocked: the message can still be pasted
 startCheck();
+startInstall();
 shared.then(({ text, image }) => {
   if (image) checkScreenshot(image);
   else if (text) { setMessage(text); check(); }
