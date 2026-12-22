@@ -5,6 +5,7 @@ chat completions API works; the default is Adaption (api.prod.adaptionlabs.ai).
 Otherwise a built-in template is used, so the app always works.
 """
 import os
+import re
 
 import httpx
 
@@ -19,6 +20,15 @@ LLM_REASONING_EFFORT = os.getenv("LLM_REASONING_EFFORT", "none")
 
 def llm_enabled() -> bool:
     return bool(LLM_API_KEY)
+
+
+_EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
+_PHONE = re.compile(r"\+?\d[\d\s.-]{6,}\d")
+
+
+def redact(text: str) -> str:
+    """Hide e-mails and phone numbers before the text leaves our server."""
+    return _PHONE.sub("[NUMBER]", _EMAIL.sub("[EMAIL]", text))
 
 ADVICE = {
     "scam": {
@@ -59,7 +69,7 @@ def llm_explanation(text: str, verdict: str, indicators: list[Indicator], lang: 
     signs = ", ".join(i.label_en for i in indicators) or "none"
     prompt = (
         f"A scam detector classified this message as '{verdict}'. Red flags found: {signs}.\n"
-        f"Message: \"\"\"{text[:1500]}\"\"\"\n\n"
+        f"Message: \"\"\"{redact(text)[:1500]}\"\"\"\n\n"
         f"In {language}, explain to a non-technical person in 2 short sentences why this verdict makes sense. "
         "Be concrete, mention the tricks used if any. No markdown, no greeting."
     )

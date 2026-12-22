@@ -57,4 +57,6 @@ The free plan sleeps after 15 minutes without traffic; the first visit then take
 
 ## Privacy
 
-StopPhi does not store the messages it analyses.
+StopPhi does not store the messages it analyses. The verdict is computed on our own server.
+To write the explanation, the message text is sent to our LLM provider (Adaption), after phone numbers
+and e-mail addresses are replaced with `[NUMBER]` and `[EMAIL]`. Without an API key, nothing leaves the server.

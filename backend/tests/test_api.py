@@ -75,3 +75,20 @@ def test_llm_failure_falls_back_to_template(monkeypatch):
     monkeypatch.setattr(explain.httpx, "post", failing_post)
     out = analyze("Hi, are we still meeting tomorrow?")
     assert out["explanation_source"] == "template"
+
+
+def test_phone_numbers_and_emails_are_hidden_before_llm(monkeypatch):
+    from app import explain
+
+    sent = {}
+
+    def fake_post(url, headers, json, timeout):
+        sent["prompt"] = json["messages"][0]["content"]
+        return _FakeResponse({"choices": [{"message": {"content": "ok"}}]})
+
+    monkeypatch.setattr(explain, "LLM_API_KEY", "test-key")
+    monkeypatch.setattr(explain.httpx, "post", fake_post)
+    analyze("Send the money back to +225 07 12 34 56 78 or write to scammer@mail.com")
+    assert "07 12 34 56 78" not in sent["prompt"]
+    assert "scammer@mail.com" not in sent["prompt"]
+    assert "[NUMBER]" in sent["prompt"] and "[EMAIL]" in sent["prompt"]
