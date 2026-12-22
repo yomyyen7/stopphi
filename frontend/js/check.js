@@ -1,6 +1,8 @@
-// The main flow: message in, result out. Owns the state of the two screens.
+// The main flow: message in, result out. Owns the state of the app and which screen is visible.
 import { analyze } from "./api.js";
 import { EXAMPLES } from "./examples.js";
+import { rememberCheck } from "./history.js";
+import { renderHistory, startHistory } from "./history-view.js";
 import { applyTexts, getLang, setLang, t } from "./i18n.js";
 import { readScreenshot } from "./ocr.js";
 import { renderResult } from "./result.js";
@@ -9,7 +11,8 @@ const MAX_LENGTH = 5000; // same limit as the API
 const SLOW_AFTER = 5000; // then explain that the server is waking up
 const $ = (id) => document.getElementById(id);
 
-let checked = null;    // { text, analysis, fromScreenshot } shown on the result screen
+const results = [];    // { text, lang, analysis, fromScreenshot }, in memory only; history.state holds an index
+let checked = null;    // the one on the result screen
 let fromScreenshot = false; // the text in the form was read from an image
 let reading = null;    // AbortController of the screenshot being read
 let latestRequest = 0; // only the newest answer may be displayed
@@ -17,13 +20,53 @@ let busy = false;
 let failed = false;    // the form offers to try again
 let slowTimer;
 
-const onResultScreen = () => history.state?.screen === "result" && checked !== null;
+const onResultScreen = () => !$("result").hidden;
+
+// The address decides the screen, so Back, Forward and links all work the same way.
+function currentScreen() {
+  if (location.hash === "#history" || location.hash === "#how") return location.hash.slice(1);
+  checked = results[history.state?.result] ?? null; // null after a reload: back to the form
+  return checked ? "result" : "home";
+}
 
 function showScreen() {
-  const result = onResultScreen();
-  $("home").hidden = result;
-  $("result").hidden = !result;
+  const screen = currentScreen();
+  for (const id of ["home", "result", "history", "how"]) $(id).hidden = id !== screen;
+  for (const link of $("nav").children) {
+    if (link.dataset.screen === (screen === "result" ? "home" : screen)) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  if (screen === "result") {
+    renderResult(checked);
+    // The API writes the explanation, so it is asked again if the language has changed since.
+    if (checked.lang !== getLang()) run(checked.text, "result");
+  }
+  if (screen === "history") renderHistory(openResult);
   window.scrollTo(0, 0);
+  return screen;
+}
+
+function openResult(result) {
+  history.pushState({ result: results.push(result) - 1 }, "", location.pathname);
+  showScreen();
+  $("verdict").focus({ preventScroll: true });
+}
+
+// Leaving a screen: an answer still on its way must not change the next one.
+function cancelPending() {
+  latestRequest++;
+  stopReading();
+  settle("result");
+  say("result", "error");
+  $("retry").hidden = true;
+}
+
+function openForm(text) {
+  cancelPending();
+  history.pushState(null, "", location.pathname);
+  showScreen();
+  setMessage(text);
+  $("text").focus({ preventScroll: true });
 }
 
 // Two places can wait for an answer: the form ("form") and the result being translated ("result").
@@ -61,6 +104,7 @@ export function setMessage(text) {
 
 async function run(text, place) {
   const request = ++latestRequest;
+  const lang = getLang();
   clearTimeout(slowTimer);
   slowTimer = setTimeout(() => say(place, "status", "waking"), SLOW_AFTER);
   busy = true;
@@ -69,16 +113,12 @@ async function run(text, place) {
   say(place, "error");
   drawForm();
   try {
-    const analysis = await analyze(text, getLang());
+    const analysis = await analyze(text, lang);
     if (request !== latestRequest) return;
     settle(place);
-    checked = { text, analysis, fromScreenshot: place === "form" ? fromScreenshot : checked.fromScreenshot };
-    renderResult(checked);
-    if (!onResultScreen()) history.pushState({ screen: "result" }, "");
-    if ($("result").hidden) {
-      showScreen();
-      $("verdict").focus({ preventScroll: true });
-    }
+    if (place === "form") openResult({ text, lang, analysis, fromScreenshot });
+    else renderResult(Object.assign(checked, { lang, analysis }));
+    rememberCheck(checked);
   } catch (err) {
     if (request !== latestRequest) return;
     failed = place === "form";
@@ -168,7 +208,7 @@ function switchLanguage() {
   setLang(getLang() === "en" ? "fr" : "en");
   showLanguage();
   clearFailure();
-  // The API writes the explanation, so it is asked again in the new language.
+  if (!$("history").hidden) renderHistory(openResult);
   if (onResultScreen()) run(checked.text, "result");
   else if (reading) say("form", "status", $("reading-progress").hasAttribute("value") ? "ocrReading" : "ocrLoading");
   else if (wasBusy) check();
@@ -183,7 +223,6 @@ function showLanguage() {
 
 export function startCheck() {
   showLanguage();
-  history.replaceState(null, "", location.pathname);
   setMessage($("text").value); // some browsers restore the text on reload
 
   $("form").addEventListener("submit", (e) => { e.preventDefault(); check(); });
@@ -198,17 +237,21 @@ export function startCheck() {
     const image = imageIn(e.clipboardData);
     if (image && !busy) { e.preventDefault(); checkScreenshot(image); }
   });
+  // The address drives the screens, so the skip link moves the focus without changing it.
+  $("skip").addEventListener("click", (e) => { e.preventDefault(); $("main").focus(); });
   $("retry").addEventListener("click", () => run(checked.text, "result"));
   $("paste").addEventListener("click", pasteFromClipboard);
   $("clear").addEventListener("click", () => { setMessage(""); $("text").focus(); });
   $("lang").addEventListener("click", switchLanguage);
-  $("again").addEventListener("click", () => { setMessage(""); history.back(); });
-  $("edit").addEventListener("click", () => history.back());
+  $("again").addEventListener("click", () => openForm(""));
+  $("edit").addEventListener("click", () => openForm(checked.text));
   window.addEventListener("popstate", () => {
-    latestRequest++; // an answer still on its way must not reopen the result
-    stopReading();
-    settle("result");
-    showScreen();
-    if (!onResultScreen()) $("text").focus({ preventScroll: true });
+    cancelPending();
+    const screen = showScreen();
+    const target = { home: "nav", result: "verdict", history: "history-title", how: "how-title" }[screen];
+    $(target).focus({ preventScroll: true });
   });
+  startHistory(openResult);
+  history.replaceState(null, "", location.pathname + location.hash);
+  showScreen();
 }

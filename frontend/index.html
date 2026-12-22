@@ -14,14 +14,19 @@
   <script type="module" src="app.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <a id="skip" class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
   <header class="top">
     <div class="brand"><img src="icons/icon-192.png" alt="" width="36" height="36">StopPhi</div>
+    <nav id="nav" tabindex="-1" data-i18n-aria="navLabel" aria-label="Main">
+      <a href="#" data-screen="home" data-i18n="navCheck">Check</a>
+      <a href="#history" data-screen="history" data-i18n="navHistory">History</a>
+      <a href="#how" data-screen="how" data-i18n="navHow">How it works</a>
+    </nav>
     <button id="lang" class="btn btn-quiet" type="button" data-i18n-aria="switchLang" aria-label="Passer en français">FR</button>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section id="home" class="home">
       <div class="intro">
         <h1 data-i18n="title">Is this message a scam?</h1>
@@ -86,6 +91,50 @@
             <p id="reflex"></p>
           </div>
           <button id="again" type="button" class="btn btn-primary" data-i18n="again">Check another message</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="history" class="page" hidden>
+      <h1 id="history-title" tabindex="-1" data-i18n="historyTitle">Your last checks</h1>
+      <div id="history-off">
+        <p data-i18n="historyOff">History is off. Turn it on to keep your last ten checks, messages included, in this browser. They are never sent anywhere, and turning it off deletes them.</p>
+        <p id="history-error" class="error" role="alert"></p>
+        <button id="history-enable" type="button" class="btn btn-primary" data-i18n="historyEnable">Turn on history</button>
+      </div>
+      <div id="history-on" hidden>
+        <p id="history-empty" data-i18n="historyEmpty">Nothing here yet. Your next check will appear in this list.</p>
+        <ul id="history-list"></ul>
+        <button id="history-disable" type="button" class="btn btn-quiet" data-i18n="historyDisable">Turn off and delete all</button>
+      </div>
+    </section>
+
+    <section id="how" class="page" hidden>
+      <h1 id="how-title" tabindex="-1" data-i18n="howTitle">How StopPhi decides</h1>
+      <ol class="steps">
+        <li><h2 data-i18n="howModelTitle">A model compares the wording</h2><p data-i18n="howModel">We trained it on scam and everyday messages in English and French. It gives the scam risk: 70% or more is a scam, 40% or more is suspicious.</p></li>
+        <li><h2 data-i18n="howCluesTitle">Rules look for known tricks</h2><p data-i18n="howClues">Hidden links, requests for a code, fake prizes, pressure, “sent by mistake”. Two strong ones together are enough to call it a scam. They are the marks you see in the message.</p></li>
+        <li><h2 data-i18n="howExplainTitle">An AI writes the explanation</h2><p data-i18n="howExplain">It puts the result into plain words but does not choose the verdict. If it is unavailable, StopPhi uses its own text.</p></li>
+      </ol>
+      <div class="limits"><h2 data-i18n="limitsTitle">It can be wrong</h2><p data-i18n="limits">“Looks safe” means no strong sign was found, not that the message is safe. If in doubt, call the company on a number you already know.</p></div>
+      <div class="lists">
+        <div>
+        <h2 data-i18n="habitsTitle">Four habits that protect you</h2>
+        <ul>
+          <li data-i18n="habitCode">Never share a code or PIN, even with someone who says they work for your operator.</li>
+          <li data-i18n="habitBalance">Money “sent by mistake”? Check your balance in the official app before doing anything.</li>
+          <li data-i18n="habitApp">Install apps only from the official store, never from a link in a message.</li>
+          <li data-i18n="habitTime">Pressed to act now? Stop, and talk to someone you trust first.</li>
+        </ul>
+        </div>
+        <div>
+        <h2 data-i18n="privacyTitle">What happens to your message</h2>
+        <ul>
+          <li data-i18n="privacyServer">It is sent to our server to be checked, and is not stored there.</li>
+          <li data-i18n="privacyAi">For the explanation, the text goes to our AI provider, Adaption, with phone numbers and e‑mails hidden.</li>
+          <li data-i18n="privacyImage">Screenshots are read on your device. Only their text is sent.</li>
+          <li data-i18n="privacyHistory">History is off by default and stays in this browser.</li>
+        </ul>
         </div>
       </div>
     </section>

@@ -49,7 +49,18 @@ h2 { font-size: 1.125rem; line-height: 1.35; }
 .top { display: flex; align-items: center; justify-content: space-between; padding-block: calc(12px + env(safe-area-inset-top, 0px)) 12px; }
 .brand { display: flex; align-items: center; gap: 8px; font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em; }
 main { flex: 1; padding-block: 20px 48px; }
-footer { padding-block: 20px calc(20px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+footer { padding-block: 20px calc(84px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+
+/* Navigation: a bar at the bottom on phones, in the header on large screens. */
+nav {
+  position: fixed; z-index: 1; inset: auto 0 0; display: flex; justify-content: space-around;
+  padding-bottom: env(safe-area-inset-bottom, 0px); background: #111a2e; border-top: 1px solid var(--line);
+}
+nav:focus, [tabindex="-1"]:focus { outline: none; }
+nav a { flex: 1; padding: 17px 4px; color: var(--muted); font-weight: 600; text-align: center; text-decoration: none; white-space: nowrap; }
+nav a:hover, nav a[aria-current] { color: var(--text); }
+nav a[aria-current] { box-shadow: inset 0 3px var(--green); }
+nav a:focus-visible { outline-offset: -3px; }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -146,10 +157,37 @@ progress { flex: 1; min-width: 0; height: 8px; accent-color: var(--green); }
 .clues li { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .reflex { padding-left: 16px; border-left: 4px solid var(--green); }
 
+/* ---------- History and How it works ---------- */
+.page h1 { margin-bottom: var(--gap); font-size: var(--size-title); }
+.page p, .page li { max-width: 62ch; }
+.page h2 { margin-bottom: 4px; }
+.page ul { list-style: none; }
+#history-off .btn, #history-disable { max-width: 420px; margin-top: 24px; }
+.past { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.page .past { max-width: 760px; }
+.past-open { flex: 1; min-width: 0; padding: 8px 0; background: none; border: 0; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.past-open b { color: var(--v-text); }
+.past-open time { margin-left: 8px; color: var(--muted); font-size: .875rem; }
+.past-text { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.steps { list-style: none; counter-reset: step; display: grid; gap: var(--gap); }
+.steps li { counter-increment: step; padding-top: 12px; border-top: 3px solid var(--text); }
+.steps h2::before { content: counter(step) ". "; }
+.steps p, .lists li { color: #cbd5e1; }
+.limits { margin: 40px 0; padding: 20px; border-radius: 6px 6px 22px 6px; background: var(--sheet); color: var(--ink); }
+.lists { display: grid; gap: 40px; }
+.lists li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+
 /* ---------- Large screens ---------- */
 @media (min-width: 900px) {
   :root { --size-title: 3.5rem; --size-verdict: 8rem; --size-action: 1.75rem; --size-message: 1.3125rem; --gap: 32px; }
   main { padding-top: 48px; }
+  nav { position: static; gap: 28px; margin: 0 28px 0 auto; padding: 0; background: none; border: 0; }
+  nav a { padding: 12px 0; }
+  nav a[aria-current] { box-shadow: inset 0 -3px var(--green); }
+  footer { padding-bottom: 20px; }
+  .steps { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .lists { grid-template-columns: 1fr 1fr; gap: 64px; }
+  .limits { padding: 28px 30px; }
   .home { display: grid; grid-template-columns: 1fr 1.15fr; gap: 64px; align-items: start; }
   .intro { grid-row: span 2; }
   .home { row-gap: 0; }
