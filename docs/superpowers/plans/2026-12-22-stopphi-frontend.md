@@ -30,33 +30,33 @@ only renders, `highlight.js` is pure logic. The service worker receives Android 
 ### Task 1: Private share (`albert/share-privacy`)
 **Files:** modify `manifest.webmanifest`, `sw.js`, `app.js`; test `tests/sw.test.js`
 **Produces:** `POST /share` handled in the service worker; cache `stopphi-share`, key `/shared-message`; redirect to `/?shared=1`.
-- [ ] Failing tests: a share is stored locally and redirects with 303 to a URL without the message; `/?text=secret`
+- [x] Failing tests: a share is stored locally and redirects with 303 to a URL without the message; `/?text=secret`
   is requested from the network as `/`; nothing with a query string is cached; `/api/` and `/docs` are not intercepted.
-- [ ] Implement. App files come from the cache first and refresh in the background, so the app opens while Render sleeps.
-- [ ] The page reads the shared message once, deletes it, and cleans the address bar.
-- [ ] Run `node --test frontend/tests/*.test.js` and `pytest`, check a real share POST in Chrome, commit.
+- [x] Implement. App files come from the cache first and refresh in the background, so the app opens while Render sleeps.
+- [x] The page reads the shared message once, deletes it, and cleans the address bar.
+- [x] Run `node --test frontend/tests/*.test.js` and `pytest`, check a real share POST in Chrome, commit.
 
 ### Task 2: Design system and modules (`albert/design-system`)
 **Files:** rewrite `index.html`, `styles.css`, `app.js`; create `js/i18n.js`, `js/api.js`, `js/check.js`, `js/result.js`, `js/share.js`; test `tests/i18n.test.js`
 **Produces:** `t()`, `getLang()`, `setLang(lang)`, `applyTexts()`; `analyze(text, lang) -> Promise<Analysis>`;
 `renderResult(text, analysis)`; `setMessage(text)`, `check()`; `takeSharedMessage() -> Promise<string>`.
-- [ ] Failing tests: EN and FR have the same keys; every `data-i18n*` key in `index.html` exists; every `js/` file is in the service worker shell.
-- [ ] Implement the sheet, the header, the result view and the Back button (Back keeps the text, "Check another message" clears it).
-- [ ] An empty message and a blocked clipboard each show their own text.
-- [ ] Check at 360, 768 and 1280 px in EN and FR, commit.
+- [x] Failing tests: EN and FR have the same keys; every `data-i18n*` key in `index.html` exists; every `js/` file is in the service worker shell.
+- [x] Implement the sheet, the header, the result view and the Back button (Back keeps the text, "Check another message" clears it).
+- [x] An empty message and a blocked clipboard each show their own text.
+- [x] Check at 360, 768 and 1280 px in EN and FR, commit.
 
 ### Task 3: Annotated result (`albert/annotated-result`)
 **Files:** create `js/highlight.js`; modify `js/result.js`, `styles.css`; test `tests/highlight.test.js`
 **Produces:** `PATTERNS: Record<string, string>`; `annotate(text, keys) -> { segments: {text, numbers}[], order: string[] }`.
-- [ ] Failing tests: patterns equal those of `backend/app/indicators.py`; segments joined give the original text;
+- [x] Failing tests: patterns equal those of `backend/app/indicators.py`; segments joined give the original text;
   `$500` and `bit.ly/gift-xx` are marked whole; only requested keys are marked; an overlap keeps the longest passage;
   a clue with no passage of its own shares the number spot of the passage that covers it.
-- [ ] Implement, render marks and numbered clues, animate them once in under a second, respect reduced motion.
-- [ ] Browser check of the HTML, long link and no-clue cases, commit.
+- [x] Implement, render marks and numbered clues, animate them once in under a second, respect reduced motion.
+- [x] Browser check of the HTML, long link and no-clue cases, commit.
 
 ### Task 4: Example messages (`albert/example-buttons`)
 **Files:** create `js/examples.js`; modify `index.html`, `js/check.js`, `js/i18n.js`, `styles.css`; test `tests/examples.test.js`
 **Produces:** `EXAMPLES: { en: {title, kind, text}[], fr: {title, kind, text}[] }`, four per language.
-- [ ] Pick texts absent from `data/messages.csv` whose live verdicts are 2 scam, 1 suspicious, 1 safe in each language.
-- [ ] Failing tests: four per language, all fields filled, texts within 5000 characters and absent from the training data.
-- [ ] One tap fills the sheet and runs the check. Verify the eight verdicts through the interface, commit.
+- [x] Pick texts absent from `data/messages.csv` whose live verdicts are 2 scam, 1 suspicious, 1 safe in each language.
+- [x] Failing tests: four per language, all fields filled, texts within 5000 characters and absent from the training data.
+- [x] One tap fills the sheet and runs the check. Verify the eight verdicts through the interface, commit.

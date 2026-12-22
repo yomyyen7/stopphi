@@ -1,5 +1,6 @@
 // The main flow: message in, result out. Owns the state of the two screens.
 import { analyze } from "./api.js";
+import { EXAMPLES } from "./examples.js";
 import { applyTexts, getLang, setLang, t } from "./i18n.js";
 import { renderResult } from "./result.js";
 
@@ -23,6 +24,7 @@ function setBusy(busy) {
   $("submit").textContent = t(busy ? "checking" : "check");
   $("text").readOnly = busy;
   $("paste").disabled = $("clear").disabled = busy;
+  for (const button of $("examples").querySelectorAll("button")) button.disabled = busy;
 }
 
 export function setMessage(text) {
@@ -59,6 +61,24 @@ export function check() {
   $("text").focus();
 }
 
+function showExamples() {
+  $("examples").replaceChildren(...EXAMPLES[getLang()].map(({ title, kind, text }) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "example";
+    const label = document.createElement("span");
+    label.textContent = title;
+    const tag = document.createElement("span");
+    tag.className = "example-kind";
+    tag.textContent = kind;
+    button.append(label, " ", tag);
+    button.addEventListener("click", () => { setMessage(text); check(); });
+    const item = document.createElement("li");
+    item.append(button);
+    return item;
+  }));
+}
+
 async function pasteFromClipboard() {
   try {
     setMessage(await navigator.clipboard.readText());
@@ -71,19 +91,21 @@ async function pasteFromClipboard() {
 function switchLanguage() {
   const busy = $("submit").disabled;
   setLang(getLang() === "en" ? "fr" : "en");
-  applyTexts();
-  updateLanguageButton();
+  showLanguage();
   $("form-error").textContent = "";
   // The API writes the explanation, so it is asked again in the new language.
   if (onResultScreen()) run(checked, "result-error");
   else if (busy) check();
 }
 
-const updateLanguageButton = () => { $("lang").textContent = getLang() === "en" ? "FR" : "EN"; };
+function showLanguage() {
+  applyTexts();
+  $("lang").textContent = getLang() === "en" ? "FR" : "EN";
+  showExamples();
+}
 
 export function startCheck() {
-  applyTexts();
-  updateLanguageButton();
+  showLanguage();
   history.replaceState(null, "", location.pathname);
   setMessage($("text").value); // some browsers restore the text on reload
 
