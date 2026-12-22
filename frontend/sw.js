@@ -1,28 +1,51 @@
-// Caches the app shell so StopPhi opens instantly and installs as a PWA.
-// The analysis itself needs the network (calls to /api).
-const CACHE = "stopphi-v3";
-const SHELL = ["/", "/index.html", "/styles.css", "/app.js", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
+// StopPhi service worker: opens the app instantly and receives messages shared from Android.
+// Change CACHE whenever a file in SHELL changes, so installed apps update at once.
+const CACHE = "stopphi-v4";
+const SHARE_CACHE = "stopphi-share"; // same names in app.js
+const SHARE_KEY = "/shared-message";
+const SHELL = ["/", "/styles.css", "/app.js", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));
+  const files = SHELL.map((path) => new Request(path, { cache: "reload" }));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(files)));
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))));
+  e.waitUntil(caches.keys().then((names) =>
+    Promise.all(names.filter((n) => n !== CACHE && n !== SHARE_CACHE).map((n) => caches.delete(n)))));
   self.clients.claim();
 });
 
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
-  if (url.pathname.startsWith("/api/") || e.request.method !== "GET") return; // always live
-  e.respondWith(
-    fetch(e.request)
-      .then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, copy));
-        return res;
-      })
-      .catch(() => caches.match(e.request).then((r) => r || caches.match("/index.html")))
-  );
+  if (url.origin !== self.location.origin) return;
+  if (e.request.method === "POST" && url.pathname === "/share") {
+    e.respondWith(receiveShare(e.request));
+  } else if (e.request.method === "GET" && SHELL.includes(url.pathname)) {
+    e.respondWith(fromShell(e, url.pathname));
+  }
+  // Everything else, including /api/, goes straight to the network.
 });
+
+// A shared message is handed to the page through a local cache: it never reaches
+// the server and never appears in a URL or a log.
+async function receiveShare(request) {
+  const form = await request.formData();
+  const text = ["title", "text", "url"].map((name) => form.get(name)).filter(Boolean).join(" ");
+  const cache = await caches.open(SHARE_CACHE);
+  await cache.put(SHARE_KEY, new Response(text));
+  return new Response(null, { status: 303, headers: { Location: "/?shared=1" } });
+}
+
+// Cached copy first, refreshed in the background: the app opens even while the server sleeps.
+// Only the path is requested, so a query string is neither sent nor cached.
+async function fromShell(event, path) {
+  const cache = await caches.open(CACHE);
+  const refresh = fetch(new Request(path, { cache: "no-cache" })).then(async (res) => {
+    if (res.ok) await cache.put(path, res.clone());
+    return res;
+  });
+  event.waitUntil(refresh.catch(() => {}));
+  return (await cache.match(path)) || refresh;
+}

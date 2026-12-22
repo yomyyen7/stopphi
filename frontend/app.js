@@ -130,11 +130,24 @@ function show(data) {
   box.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-// Web Share Target: a message shared to StopPhi from WhatsApp arrives as ?text=… (Android).
-const shared = new URLSearchParams(location.search);
-const sharedText = [shared.get("title"), shared.get("text"), shared.get("url")].filter(Boolean).join(" ");
+// Android share: the service worker leaves the message in a local cache (see sw.js).
+// It is read once, then deleted.
+async function takeSharedMessage() {
+  const params = new URLSearchParams(location.search);
+  if (location.search) history.replaceState(null, "", location.pathname);
+  // Apps installed before this change still share through the URL.
+  const fromUrl = ["title", "text", "url"].map((name) => params.get(name)).filter(Boolean).join(" ");
+  if (fromUrl || !("caches" in window)) return fromUrl;
+  const cache = await caches.open("stopphi-share");
+  const stored = await cache.match("/shared-message");
+  await cache.delete("/shared-message");
+  return stored && params.has("shared") ? stored.text() : "";
+}
+
 applyLang();
-if (sharedText) { $("text").value = sharedText; check(); }
+takeSharedMessage()
+  .then((text) => { if (text) { $("text").value = text; check(); } })
+  .catch(() => {}); // storage blocked: the message can still be pasted
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
