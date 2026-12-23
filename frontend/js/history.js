@@ -23,6 +23,9 @@ export function disableHistory() {
   try { localStorage.removeItem(KEY); } catch { /* nothing could have been stored */ }
 }
 
+// Empties the list and keeps the history on.
+export const clearChecks = () => save([]);
+
 // The same message checked again replaces its older entry.
 export function rememberCheck({ text, lang, analysis, fromScreenshot }, date = Date.now()) {
   const items = load();

@@ -1,5 +1,5 @@
 // Draws the History screen. `open` is called with the check the user wants to see again.
-import { disableHistory, enableHistory, forgetCheck, historyEnabled, listChecks } from "./history.js";
+import { clearChecks, disableHistory, enableHistory, forgetCheck, historyEnabled, listChecks } from "./history.js";
 import { getLang, t } from "./i18n.js";
 import { icon, VERDICT_ICONS } from "./icons.js";
 
@@ -47,6 +47,7 @@ export function renderHistory(open) {
   $("history-off").hidden = enabled;
   $("history-on").hidden = !enabled;
   $("history-empty").hidden = checks.length > 0;
+  $("history-clear").hidden = checks.length === 0;
   $("history-list").replaceChildren(...checks.map((check) => row(check, open)));
 }
 
@@ -55,6 +56,11 @@ export function startHistory(open) {
     $("history-error").textContent = enableHistory() ? "" : t("historyBlocked");
     renderHistory(open);
     if (historyEnabled()) $("history-title").focus();
+  });
+  $("history-clear").addEventListener("click", () => {
+    clearChecks();
+    renderHistory(open);
+    $("history-title").focus();
   });
   $("history-disable").addEventListener("click", () => {
     disableHistory();

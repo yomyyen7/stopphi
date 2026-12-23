@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
-import { disableHistory, enableHistory, forgetCheck, historyEnabled, listChecks, rememberCheck } from "../js/history.js";
+import { clearChecks, disableHistory, enableHistory, forgetCheck, historyEnabled, listChecks, rememberCheck } from "../js/history.js";
 
 let store;
 beforeEach(() => {
@@ -24,6 +24,14 @@ test("keeps the ten latest checks, one per message", () => {
   assert.deepEqual(listChecks().map((c) => c.text), ["m5", "m12", "m11", "m10", "m9", "m8", "m7", "m6", "m4", "m3"]);
   forgetCheck(13);
   assert.equal(listChecks()[0].text, "m12");
+});
+
+test("deleting all empties the list and keeps the history on", () => {
+  enableHistory();
+  rememberCheck(result("hello"), 1);
+  clearChecks();
+  assert.deepEqual(listChecks(), []);
+  assert.equal(historyEnabled(), true);
 });
 
 test("turning it off deletes everything", () => {

@@ -75,7 +75,7 @@
       </form>
       <h2 data-i18n="examples">Try an example</h2>
       <ul id="examples" class="examples"></ul>
-      <a class="note" href="#/how"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="privacyNote">Not stored. Explained by Adaption AI.</span></a>
+      <a class="note" href="#/how"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="privacyNote">Not stored. Text sent to Adaption AI to explain it.</span></a>
     </section>
 
     <section id="result" aria-labelledby="verdict" hidden>
@@ -123,9 +123,11 @@
         <button id="history-enable" type="button" class="btn btn-primary" data-i18n="historyEnable">Turn on</button>
       </div>
       <div id="history-on" hidden>
+        <p class="saved"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="historySaved">Saved only on this device. Anyone who uses it can read these messages.</span></p>
         <div id="history-empty" class="blank"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><p data-i18n="historyEmpty">Your next check will appear here.</p></div>
         <ul id="history-list"></ul>
-        <button id="history-disable" type="button" class="btn btn-quiet"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg><span data-i18n="historyDisable">Turn off and delete all</span></button>
+        <button id="history-clear" type="button" class="btn btn-quiet"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg><span data-i18n="historyClear">Delete all</span></button>
+        <button id="history-disable" type="button" class="btn btn-quiet"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span data-i18n="historyDisable">Turn off and delete all</span></button>
       </div>
     </section>
 
