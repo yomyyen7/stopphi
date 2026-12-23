@@ -29,3 +29,5 @@ Didn't you get hep b immunisation in nigeria.,safe,en,public,suspicious,0.429,Fa
 U don't know how stubborn I am. I didn't even want to go to the hospital. I kept telling [NAME] I'm not a weak sucker. Hospitals are for weak suckers.,safe,en,public,safe,0.289,True,
 What you thinked about me. First time you saw me in class.,safe,en,public,safe,0.193,True,
 "A gram usually runs like &lt;#&gt; , a half eighth is smarter though and gets you almost a whole second gram for &lt;#&gt;",safe,en,public,safe,0.287,True,
+"Bonjour, je m'appelle Mr D. et je travaille pour la Sonatel. Votre facture est arrivée à échéance et vous ne l'avez pas encore réglée. Je voudrais parler au propriétaire de la ligne, donnez-moi son numéro de téléphone !",scam,fr,public,suspicious,0.622,False,suspicious_or_other
+Votre code d'autorisation temporaire est [CODE]. Il est valable 15 minutes pour une transaction unique.,safe,fr,public,suspicious,0.63,False,suspicious_or_other
