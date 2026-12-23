@@ -37,6 +37,10 @@ fallback explanation work together. On 30 unseen public English SMS from the SMS
 Collection, the current model scored 21/30 (**70.0%**). This is not yet a test on French
 messages or on Mobile Money scams.
 
+On 30 unseen public English SMS, StopPhi flagged 14 of 15 spam messages as scam or
+suspicious. Four of 15 normal messages were flagged as suspicious, which we are working
+to reduce.
+
 ## What we learned
 
 Data provenance matters as much as data volume. Synthetic messages are useful for training,
