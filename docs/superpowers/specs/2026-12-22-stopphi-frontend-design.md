@@ -11,7 +11,8 @@ message, ce qui trahit l'arnaque.
 - Vraie appli mobile : une seule colonne (480 px au plus), barre d'onglets à icônes en bas, aussi sur ordinateur.
 - La feuille claire est abandonnée : le message est dans une carte sombre de la charte.
 - Moins de texte, plus d'icônes. Chaque indice a son icône, la même dans le message et dans la liste
-  (elle remplace les numéros). Le poids de l'OCR (5 Mo) s'affiche pendant le téléchargement, annulable.
+  (elle remplace les numéros). Le poids de l'OCR (5 Mo) s'affiche avant le premier téléchargement, que l'utilisateur accepte ou refuse. Le texte lu reste modifiable
+  et n'est envoyé qu'après un appui sur Check.
 - Couleurs complémentaires : fonds bleus et accent abricot `#ffb27d` pour les icônes et l'onglet actif.
   Le vert reste réservé à l'action et au bon réflexe ; rouge et jaune, aux verdicts.
 - L'explication intégrée, qui répète le verdict, est masquée ; celle rédigée par l'IA est affichée.

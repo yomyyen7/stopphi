@@ -5,7 +5,7 @@ import { rememberCheck } from "./history.js";
 import { renderHistory, startHistory } from "./history-view.js";
 import { applyTexts, getLang, setLang, t } from "./i18n.js";
 import { icon } from "./icons.js";
-import { readScreenshot } from "./ocr.js";
+import { readerReady, readScreenshot } from "./ocr.js";
 import { renderResult } from "./result.js";
 
 const MAX_LENGTH = 5000; // same limit as the API
@@ -16,6 +16,7 @@ const results = [];    // { text, lang, analysis, fromScreenshot }, in memory on
 let checked = null;    // the one on the result screen
 let fromScreenshot = false; // the text in the form was read from an image
 let reading = null;    // AbortController of the screenshot being read
+let waitingImage = null; // screenshot waiting for the user to accept the reader download
 let latestRequest = 0; // only the newest answer may be displayed
 let busy = false;
 let failed = false;    // the form offers to try again
@@ -77,7 +78,8 @@ const say = (place, kind, key) => { $(`${place}-${kind}`).textContent = key ? t(
 
 function drawForm() {
   $("submit").disabled = busy;
-  $("submit").hidden = reading !== null;
+  $("submit").hidden = reading !== null || waitingImage !== null;
+  $("reader-ask").hidden = waitingImage === null;
   $("submit-label").textContent = t(busy ? "checking" : failed ? "retry" : "check");
   $("form").classList.toggle("is-busy", busy);
   $("text").readOnly = busy;
@@ -101,6 +103,8 @@ function clearFailure() {
 export function setMessage(text) {
   $("text").value = text.slice(0, MAX_LENGTH);
   fromScreenshot = false;
+  waitingImage = null;
+  say("form", "status");
   clearFailure();
 }
 
@@ -113,6 +117,7 @@ async function run(text, place) {
   failed = false;
   $("retry").hidden = true;
   say(place, "error");
+  say(place, "status");
   drawForm();
   try {
     const analysis = await analyze(text, lang);
@@ -137,8 +142,18 @@ export function check() {
   $("text").focus();
 }
 
-// Reads a screenshot, puts its text in the sheet, then checks it like any other message.
-export async function checkScreenshot(file) {
+// The first screenshot needs a download, which can cost mobile data: the user decides.
+export function receiveScreenshot(file) {
+  if (readerReady()) return readImage(file);
+  stopReading();
+  setMessage("");
+  waitingImage = file;
+  drawForm();
+  $("reader-download").focus();
+}
+
+// Reads a screenshot and puts its text in the form. Nothing is sent until the user taps Check.
+async function readImage(file) {
   setMessage("");
   const controller = reading = new AbortController();
   busy = true;
@@ -165,12 +180,14 @@ export async function checkScreenshot(file) {
   if (problem) return say("form", "error", `error_${problem}`);
   setMessage(text);
   fromScreenshot = true;
-  return check();
+  say("form", "status", "ocrReview");
+  $("submit").focus();
 }
 
 function stopReading() {
   reading?.abort();
   reading = null;
+  waitingImage = null;
   $("reading").hidden = true;
   settle("form");
 }
@@ -210,6 +227,7 @@ function switchLanguage() {
   if (onResultScreen()) run(checked.text, "result");
   else if (reading) say("form", "status", $("reading-progress").hasAttribute("value") ? "ocrReading" : "ocrLoading");
   else if (wasBusy) check();
+  else if (fromScreenshot && $("form-status").textContent) say("form", "status", "ocrReview");
 }
 
 function showLanguage() {
@@ -227,13 +245,15 @@ export function startCheck() {
   $("text").addEventListener("input", clearFailure);
   $("screenshot").addEventListener("click", () => $("screenshot-file").click());
   $("screenshot-file").addEventListener("change", ({ target }) => {
-    if (target.files[0]) checkScreenshot(target.files[0]);
+    if (target.files[0]) receiveScreenshot(target.files[0]);
     target.value = ""; // the same file can be chosen again
   });
+  $("reader-download").addEventListener("click", () => readImage(waitingImage));
+  $("reader-cancel").addEventListener("click", () => { stopReading(); $("screenshot").focus(); });
   $("cancel").addEventListener("click", () => { stopReading(); $("screenshot").focus(); });
   $("text").addEventListener("paste", (e) => {
     const image = imageIn(e.clipboardData);
-    if (image && !busy) { e.preventDefault(); checkScreenshot(image); }
+    if (image && !busy) { e.preventDefault(); receiveScreenshot(image); }
   });
   // The address drives the screens, so the skip link moves the focus without changing it.
   $("skip").addEventListener("click", (e) => { e.preventDefault(); $("main").focus(); });

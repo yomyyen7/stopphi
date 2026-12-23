@@ -30,18 +30,19 @@ def redact(text: str) -> str:
     """Hide e-mails and phone numbers before the text leaves our server."""
     return _PHONE.sub("[NUMBER]", _EMAIL.sub("[EMAIL]", text))
 
+# The app shows the first sentence in large type: it must be the action to take.
 ADVICE = {
     "scam": {
         "en": "Don't click, don't reply and never share a code. Check your balance in your official mobile money app, then block and report the sender.",
         "fr": "Ne cliquez pas, ne répondez pas et ne partagez jamais de code. Vérifiez votre solde dans l'application officielle, puis bloquez et signalez l'expéditeur.",
     },
     "suspicious": {
-        "en": "Be careful. Contact the company through its official channel before doing anything, and never share a code.",
-        "fr": "Prudence. Contactez l'organisme par son canal officiel avant d'agir, et ne partagez jamais de code.",
+        "en": "Don't reply: contact the company through its official channel first. Don't open any link and never share a code.",
+        "fr": "Ne répondez pas : contactez d'abord l'organisme par son canal officiel. N'ouvrez aucun lien et ne partagez jamais de code.",
     },
     "safe": {
-        "en": "No strong scam signal found. Stay alert: never share a code or PIN, even with someone who says they work for your operator.",
-        "fr": "Aucun signal fort d'arnaque. Restez vigilant : ne partagez jamais de code ou de PIN, même à quelqu'un qui dit travailler pour votre opérateur.",
+        "en": "Stay alert and never share a code or PIN. We found no strong scam signal, but be wary even of someone who says they work for your operator.",
+        "fr": "Restez vigilant et ne partagez jamais de code ou de PIN. Nous n'avons trouvé aucun signal fort d'arnaque, mais méfiez-vous même de quelqu'un qui dit travailler pour votre opérateur.",
     },
 }
 

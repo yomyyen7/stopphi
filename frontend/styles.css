@@ -136,6 +136,7 @@ textarea:focus { outline: none; }
 .error, .status { margin-top: 12px; }
 .error { color: #fca5a5; }
 .status { color: var(--muted); }
+.reader-ask { display: grid; gap: 12px; margin-top: 12px; }
 .reading { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
 progress { flex: 1; min-width: 0; height: 8px; accent-color: var(--green); }
 #retry { margin-top: 12px; }

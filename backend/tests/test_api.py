@@ -24,12 +24,25 @@ def test_obvious_scam_en():
 def test_obvious_scam_fr():
     out = analyze("Bonjour, je vous ai envoyé 25000 F par erreur, svp renvoyez-les moi au 0700000000 c'est urgent", lang="fr")
     assert out["verdict"] in ("scam", "suspicious")
-    assert out["advice"].startswith(("Ne cliquez", "Prudence"))
+    assert out["advice"].startswith(("Ne cliquez", "Ne répondez pas"))
 
 
 def test_safe_message():
     out = analyze("Hi, are we still meeting at the library tomorrow at 10?")
     assert out["verdict"] == "safe"
+
+
+def test_advice_starts_with_the_action():
+    from app.explain import ADVICE
+
+    starts = {
+        "scam": {"en": "Don't click", "fr": "Ne cliquez pas"},
+        "suspicious": {"en": "Don't reply", "fr": "Ne répondez pas"},
+        "safe": {"en": "Stay alert and never share", "fr": "Restez vigilant et ne partagez jamais"},
+    }
+    for verdict, texts in ADVICE.items():
+        for lang, text in texts.items():
+            assert text.startswith(starts[verdict][lang])
 
 
 def test_empty_text_rejected():

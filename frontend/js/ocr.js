@@ -1,7 +1,16 @@
 // Reads the text of a screenshot on the device with Tesseract.js. The image is never uploaded.
-// The library and its two languages (about 5 MB) are downloaded on first use only.
+// The library and its two languages (about 5 MB) are downloaded on first use only, once the user has agreed.
 const CDN = "https://cdn.jsdelivr.net/npm";
 const TESSERACT = `${CDN}/tesseract.js@7.0.0/dist`;
+
+// Remembers that the reader was downloaded, so the user is asked only once.
+const READY_KEY = "stopphi-reader";
+export function readerReady() {
+  try { return localStorage.getItem(READY_KEY) === "1"; } catch { return false; }
+}
+function rememberReader() {
+  try { localStorage.setItem(READY_KEY, "1"); } catch { /* the user will be asked again */ }
+}
 
 // kind: "image" (cannot be opened), "download" (library unavailable) or "unreadable" (no text found).
 export class OcrError extends Error {
@@ -62,6 +71,7 @@ export async function readScreenshot(file, { onProgress, signal }) {
   try {
     signal.throwIfAborted();
     await Promise.race([start().catch(() => { throw new OcrError("download"); }), cancelled]);
+    rememberReader();
     const { data } = await Promise.race([worker.recognize(canvas), cancelled]);
     const text = cleanText(data.text);
     if (data.confidence < 40 || !/\p{L}{3}/u.test(text)) throw new OcrError("unreadable");

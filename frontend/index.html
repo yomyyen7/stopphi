@@ -67,6 +67,11 @@
         </div>
         <p id="form-error" class="error" role="alert"></p>
         <p id="form-status" class="status" role="status"></p>
+        <div id="reader-ask" class="card reader-ask" role="group" aria-labelledby="reader-ask-text" hidden>
+          <p id="reader-ask-text" data-i18n="ocrAsk">To read screenshots on your device, StopPhi needs a 5 MB download, once.</p>
+          <button id="reader-download" type="button" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="ocrDownload">Download (5 MB)</span></button>
+          <button id="reader-cancel" type="button" class="btn btn-quiet" data-i18n="cancel">Cancel</button>
+        </div>
         <div id="reading" class="reading" hidden>
           <progress id="reading-progress" max="1" data-i18n-aria="readingProgress" aria-label="Reading the screenshot"></progress>
           <button id="cancel" type="button" class="btn btn-quiet" data-i18n="cancel">Cancel</button>
@@ -152,7 +157,7 @@
       <ul class="rows">
           <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="privacyServer">Messages are not stored on our server.</span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="privacyAi">Adaption, our AI provider, gets the text to explain it. Phone numbers and e‑mails are hidden first.</span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span data-i18n="privacyImage">Screenshots are read on your device.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span data-i18n="privacyImage">Screenshots are read on your device. The reader is downloaded from jsDelivr, a public file host.</span></li>
       </ul>
     </section>
   </main>

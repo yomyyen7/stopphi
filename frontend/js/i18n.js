@@ -20,6 +20,9 @@ export const TEXTS = {
     privacyNote: "Not stored. Text sent to Adaption AI to explain it.",
     empty: "Paste a message first.",
     pasteBlocked: "Pasting is blocked. Press and hold in the box instead.",
+    ocrAsk: "To read screenshots on your device, StopPhi needs a 5 MB download, once.",
+    ocrDownload: "Download (5 MB)",
+    ocrReview: "Check this text: fix mistakes and remove anything private, then tap Check.",
     ocrLoading: "Getting the reader ready (5 MB, first time only)…",
     ocrReading: "Reading your screenshot…",
     readingProgress: "Reading the screenshot",
@@ -76,7 +79,7 @@ export const TEXTS = {
     privacyTitle: "Your privacy",
     privacyServer: "Messages are not stored on our server.",
     privacyAi: "Adaption, our AI provider, gets the text to explain it. Phone numbers and e‑mails are hidden first.",
-    privacyImage: "Screenshots are read on your device.",
+    privacyImage: "Screenshots are read on your device. The reader is downloaded from jsDelivr, a public file host.",
   },
   fr: {
     skip: "Aller au contenu",
@@ -98,6 +101,9 @@ export const TEXTS = {
     privacyNote: "Non enregistré. Texte envoyé à l’IA d’Adaption pour l’expliquer.",
     empty: "Collez d’abord un message.",
     pasteBlocked: "Collage bloqué. Appuyez longuement dans la zone.",
+    ocrAsk: "Pour lire les captures sur votre appareil, StopPhi doit télécharger 5 Mo, une seule fois.",
+    ocrDownload: "Télécharger (5 Mo)",
+    ocrReview: "Relisez ce texte : corrigez les erreurs, retirez ce qui est privé, puis touchez Vérifier.",
     ocrLoading: "Préparation du lecteur (5 Mo, la première fois)…",
     ocrReading: "Lecture de votre capture…",
     readingProgress: "Lecture de la capture",
@@ -154,7 +160,7 @@ export const TEXTS = {
     privacyTitle: "Vos données",
     privacyServer: "Les messages ne sont pas enregistrés sur notre serveur.",
     privacyAi: "Adaption, notre fournisseur d’IA, reçoit le texte pour l’expliquer. Numéros et e‑mails sont masqués avant.",
-    privacyImage: "Les captures sont lues sur votre appareil.",
+    privacyImage: "Les captures sont lues sur votre appareil. Le lecteur est téléchargé depuis jsDelivr, un hébergeur public.",
   },
 };
 
