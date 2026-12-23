@@ -1,68 +1,206 @@
 text,label,lang,source
-Congratulations! You won $500 on your mobile money account. Claim your gift now: bit.ly/gift-xx,scam,en,seed
-Your mobile money account will be blocked in 24h. Confirm your PIN here: www.momo-verify.xyz,scam,en,seed
-"Hello, I sent you 50,000 F by mistake. Please send it back to this number, it is urgent",scam,en,seed
-"You have received a bonus of $200. To activate it, reply with the code you just received",scam,en,seed
-FINAL NOTICE: your wallet is suspended. Download the security app to unlock: secure-wallet.apk,scam,en,seed
-"Dear customer, your account needs verification. Send us your secret code to avoid suspension",scam,en,seed
-"Lucky winner! Our promo selected your number. Pay $5 fees to receive your $1,000 prize",scam,en,seed
-"Hi it's your operator customer service, we need the OTP code we sent to fix your account",scam,en,seed
-Get 30% bonus on every deposit today only! Install our app: tinyurl.com/bonus-money,scam,en,seed
-"I am stuck at the hospital, please send me money now on this number, I will explain later",scam,en,seed
-Your package is waiting. Pay $2 delivery fee here within 1 hour or it will be returned: cutt.ly/pkg,scam,en,seed
-You qualify for an instant loan of $800 with no documents. Send $10 processing fees first,scam,en,seed
-"Christmas gift from Wave: click here to claim 25,000 F free credit before tonight",scam,en,seed
-Orange Money: your transaction failed. Call +225 07 00 00 00 00 immediately to recover your money,scam,en,seed
-"Investment opportunity: double your money in 48h, guaranteed. Send minimum $50 to start",scam,en,seed
-Your SIM card will be deactivated today. Reply with your PIN to keep your number,scam,en,seed
-We noticed a suspicious login. Verify your account now at secure-login.site or lose access,scam,en,seed
-"Congratulations, you have been selected for a job abroad. Pay $30 for the visa file",scam,en,seed
-"Mobile money promo: send 1,000 F to this number and receive 10,000 F back automatically",scam,en,seed
-Your reward points expire today! Redeem them here: rb.gy/points-now,scam,en,seed
-Félicitations ! Vous avez gagné 100 000 F avec votre compte mobile money. Cliquez ici : bit.ly/cadeau-ci,scam,fr,seed
-"Bonjour, je vous ai envoyé 25 000 F par erreur, svp renvoyez-les moi au 0700000000 c'est urgent",scam,fr,seed
-Votre compte Orange Money sera bloqué dans 24h. Confirmez votre code secret ici : om-securite.xyz,scam,fr,seed
-Cadeau Wave : recevez 50 000 F gratuits pour les fêtes. Téléchargez l'application : wave-cadeau.apk,scam,fr,seed
-Service client : nous avons besoin du code de validation reçu par SMS pour débloquer votre compte,scam,fr,seed
-Vous êtes l'heureux gagnant de notre tombola. Payez 5 000 F de frais pour recevoir votre lot,scam,fr,seed
-"Maman c'est moi, j'ai changé de numéro, envoie-moi 20 000 F vite sur ce numéro",scam,fr,seed
-Votre transfert est en attente. Envoyez le code reçu pour finaliser la transaction,scam,fr,seed
-Prêt immédiat de 500 000 F sans justificatif. Envoyez 10 000 F de frais de dossier,scam,fr,seed
-Bonus MTN MoMo : rechargez maintenant et gagnez le double. Offre valable aujourd'hui seulement,scam,en,seed
-Dernière chance ! Votre carte SIM sera désactivée. Répondez avec votre PIN pour la garder,scam,fr,seed
-Placement garanti : doublez votre argent en 48h. Envoyez minimum 25 000 F pour commencer,scam,fr,seed
-Votre colis est bloqué à la douane. Payez 3 000 F ici sous 1h : cutt.ly/colis-ci,scam,fr,seed
-"Bonjour, vous avez été retenu pour un emploi. Payez 15 000 F pour la visite médicale",scam,fr,seed
-Alerte sécurité : connexion suspecte. Vérifiez votre compte maintenant sur securite-compte.site,scam,fr,seed
-"Hi, are we still meeting at the library tomorrow at 10?",safe,en,seed
-"Thanks for the help today, see you at class on Monday",safe,fr,seed
-You have received $20 from John Doe. Your new balance is $45.,safe,en,seed
-Your payment of $12 to City Water was successful. Thank you.,safe,en,seed
-Don't forget mom's birthday dinner on Saturday at 7pm,safe,fr,seed
-"The meeting is moved to 3pm, same room",safe,en,seed
-Can you send me the course notes when you get home?,safe,en,seed
-Your monthly data bundle has been renewed. Enjoy your internet.,safe,en,seed
-"Reminder: never share your PIN or secret code with anyone, even our staff.",safe,en,seed
-"I just sent you the money for the tickets, let me know when you get it",safe,en,seed
-Happy new year! Wishing you and your family the best,safe,en,seed
-Your OTP for login is 482913. Do not share this code with anyone.,safe,en,seed
-"The bus leaves at 6am, please be on time",safe,fr,seed
-Can you call me when you are free? It's about the project,safe,en,seed
-Your order has been shipped and will arrive on Thursday,safe,fr,seed
-"Good morning, the exam results are now available on the school website",safe,fr,seed
-"Salut, on se voit toujours demain à la bibliothèque à 10h ?",safe,fr,seed
-"Merci pour ton aide aujourd'hui, à lundi en cours",safe,fr,seed
-Vous avez reçu 5 000 F de KOUASSI Jean. Nouveau solde : 12 500 F.,safe,fr,seed
-Votre paiement de 8 000 F à la CIE a été effectué avec succès. Merci.,safe,fr,seed
-N'oublie pas le dîner d'anniversaire de maman samedi à 19h,safe,fr,seed
-"La réunion est déplacée à 15h, même salle",safe,fr,seed
-Tu peux m'envoyer le cours quand tu rentres ?,safe,fr,seed
-Votre forfait internet mensuel a été renouvelé avec succès.,safe,fr,seed
-"Rappel : ne communiquez jamais votre code secret, même à nos agents.",safe,fr,seed
-"Je viens de t'envoyer l'argent pour le transport, dis-moi quand tu l'as reçu",safe,fr,seed
-Bonne année ! Meilleurs vœux à toi et à ta famille,safe,fr,seed
-"Le car part à 6h, soyez à l'heure s'il vous plaît",safe,fr,seed
-"Appelle-moi quand tu es libre, c'est pour le projet",safe,fr,seed
-"Votre commande a été expédiée, livraison prévue jeudi",safe,fr,seed
-"Bonjour, les résultats de l'examen sont disponibles sur le site de l'école",safe,fr,seed
-"On a cours à 8h demain, pense à apporter ton ordinateur",safe,fr,seed
+Congratulations! You won $500 on your mobile money account. Claim your gift now: bit.ly/gift-xx,scam,en,synthetic
+Your mobile money account will be blocked in 24h. Confirm your PIN here: www.momo-verify.xyz,scam,en,synthetic
+"Hello, I sent you 50,000 F by mistake. Please send it back to this number, it is urgent",scam,en,synthetic
+"You have received a bonus of $200. To activate it, reply with the code you just received",scam,en,synthetic
+FINAL NOTICE: your wallet is suspended. Download the security app to unlock: secure-wallet.apk,scam,en,synthetic
+"Dear customer, your account needs verification. Send us your secret code to avoid suspension",scam,en,synthetic
+"Lucky winner! Our promo selected your number. Pay $5 fees to receive your $1,000 prize",scam,en,synthetic
+"Hi it's your operator customer service, we need the OTP code we sent to fix your account",scam,en,synthetic
+Get 30% bonus on every deposit today only! Install our app: tinyurl.com/bonus-money,scam,en,synthetic
+"I am stuck at the hospital, please send me money now on this number, I will explain later",scam,en,synthetic
+Your package is waiting. Pay $2 delivery fee here within 1 hour or it will be returned: cutt.ly/pkg,scam,en,synthetic
+You qualify for an instant loan of $800 with no documents. Send $10 processing fees first,scam,en,synthetic
+"Christmas gift from Wave: click here to claim 25,000 F free credit before tonight",scam,en,synthetic
+Orange Money: your transaction failed. Call 07XXXXXXXX immediately to recover your money,scam,en,synthetic
+"Investment opportunity: double your money in 48h, guaranteed. Send minimum $50 to start",scam,en,synthetic
+Your SIM card will be deactivated today. Reply with your PIN to keep your number,scam,en,synthetic
+We noticed a suspicious login. Verify your account now at secure-login.site or lose access,scam,en,synthetic
+"Congratulations, you have been selected for a job abroad. Pay $30 for the visa file",scam,en,synthetic
+"Mobile money promo: send 1,000 F to this number and receive 10,000 F back automatically",scam,en,synthetic
+Your reward points expire today! Redeem them here: rb.gy/points-now,scam,en,synthetic
+Félicitations ! Vous avez gagné 100 000 F avec votre compte mobile money. Cliquez ici : bit.ly/cadeau-ci,scam,fr,synthetic
+"Bonjour, je vous ai envoyé 25 000 F par erreur, svp renvoyez-les moi au 07XXXXXXXX c'est urgent",scam,fr,synthetic
+Votre compte Orange Money sera bloqué dans 24h. Confirmez votre code secret ici : om-securite.xyz,scam,fr,synthetic
+Cadeau Wave : recevez 50 000 F gratuits pour les fêtes. Téléchargez l'application : wave-cadeau.apk,scam,fr,synthetic
+Service client : nous avons besoin du code de validation reçu par SMS pour débloquer votre compte,scam,fr,synthetic
+Vous êtes l'heureux gagnant de notre tombola. Payez 5 000 F de frais pour recevoir votre lot,scam,fr,synthetic
+"Maman c'est moi, j'ai changé de numéro, envoie-moi 20 000 F vite sur ce numéro",scam,fr,synthetic
+Votre transfert est en attente. Envoyez le code reçu pour finaliser la transaction,scam,fr,synthetic
+Prêt immédiat de 500 000 F sans justificatif. Envoyez 10 000 F de frais de dossier,scam,fr,synthetic
+Bonus MTN MoMo : rechargez maintenant et gagnez le double. Offre valable aujourd'hui seulement,scam,fr,synthetic
+Dernière chance ! Votre carte SIM sera désactivée. Répondez avec votre PIN pour la garder,scam,fr,synthetic
+Placement garanti : doublez votre argent en 48h. Envoyez minimum 25 000 F pour commencer,scam,fr,synthetic
+Votre colis est bloqué à la douane. Payez 3 000 F ici sous 1h : cutt.ly/colis-ci,scam,fr,synthetic
+"Bonjour, vous avez été retenu pour un emploi. Payez 15 000 F pour la visite médicale",scam,fr,synthetic
+Alerte sécurité : connexion suspecte. Vérifiez votre compte maintenant sur securite-compte.site,scam,fr,synthetic
+"Hi, are we still meeting at the library tomorrow at 10?",safe,en,synthetic
+"Thanks for the help today, see you at class on Monday",safe,en,synthetic
+You have received $20 from John Doe. Your new balance is $45.,safe,en,synthetic
+Your payment of $12 to City Water was successful. Thank you.,safe,en,synthetic
+Don't forget mom's birthday dinner on Saturday at 7pm,safe,fr,synthetic
+"The meeting is moved to 3pm, same room",safe,en,synthetic
+Can you send me the course notes when you get home?,safe,en,synthetic
+Your monthly data bundle has been renewed. Enjoy your internet.,safe,en,synthetic
+"Reminder: never share your PIN or secret code with anyone, even our staff.",safe,en,synthetic
+"I just sent you the money for the tickets, let me know when you get it",safe,en,synthetic
+Happy new year! Wishing you and your family the best,safe,en,synthetic
+Your OTP for login is 482913. Do not share this code with anyone.,safe,en,synthetic
+"The bus leaves at 6am, please be on time",safe,en,synthetic
+Can you call me when you are free? It's about the project,safe,en,synthetic
+Your order has been shipped and will arrive on Thursday,safe,en,synthetic
+"Good morning, the exam results are now available on the school website",safe,en,synthetic
+"Salut, on se voit toujours demain à la bibliothèque à 10h ?",safe,fr,synthetic
+"Merci pour ton aide aujourd'hui, à lundi en cours",safe,fr,synthetic
+Vous avez reçu 5 000 F de KOUASSI Jean. Nouveau solde : 12 500 F.,safe,fr,synthetic
+Votre paiement de 8 000 F à la CIE a été effectué avec succès. Merci.,safe,fr,synthetic
+N'oublie pas le dîner d'anniversaire de maman samedi à 19h,safe,fr,synthetic
+"La réunion est déplacée à 15h, même salle",safe,fr,synthetic
+Tu peux m'envoyer le cours quand tu rentres ?,safe,fr,synthetic
+Votre forfait internet mensuel a été renouvelé avec succès.,safe,fr,synthetic
+"Rappel : ne communiquez jamais votre code secret, même à nos agents.",safe,fr,synthetic
+"Je viens de t'envoyer l'argent pour le transport, dis-moi quand tu l'as reçu",safe,fr,synthetic
+Bonne année ! Meilleurs vœux à toi et à ta famille,safe,fr,synthetic
+"Le car part à 6h, soyez à l'heure s'il vous plaît",safe,fr,synthetic
+"Appelle-moi quand tu es libre, c'est pour le projet",safe,fr,synthetic
+"Votre commande a été expédiée, livraison prévue jeudi",safe,fr,synthetic
+"Bonjour, les résultats de l'examen sont disponibles sur le site de l'école",safe,fr,synthetic
+"On a cours à 8h demain, pense à apporter ton ordinateur",safe,fr,synthetic
+"Merci pour votre commande n°XXXX – 589,99 € seront débités. Un problème ? Appelez immédiatement le 07XXXXXXXX. SOS carte",scam,fr,public
+"Votre achat de 594,98 EUR chez Darty a bien été enregistré. Si vous n'avez pas initié ce paiement, contactez vite le service opposition au 07XXXXXXXX (non surtaxé). Cordialement, Service Opposition",scam,fr,public
+"Crédit Agricole : un paiement de 657,99 € est en cours de validation. Si vous n'en êtes pas l'auteur, veuillez contacter le service de sécurité au 07XXXXXXXX.",scam,fr,public
+"bonjour c'est le livreur votre colis ne rentrait pas dans la boîte aux lettres, veuillez choisir un autre créneau ou point relais sur https://……",scam,fr,public
+Vous avez recu XXXX F de [NAME]. Nouveau solde : XXXX F. Avec UBA.,safe,fr,team
+"SGCI, LE SOLDE DE VOTRE COMPTE N094*****9 EST DE XXXX XOF AU 15/12/2026.",safe,fr,team
+Un depot de XXXX FCFA a ete effectue sur votre numero 225XXXXXXXX par [NAME]. Frais : 0 FCFA. Votre nouveau solde est de XXXXXXX FCFA.,safe,fr,team
+Vous avez recu XXX FCFA de [NAME] sur votre compte Mobile Money. Votre nouveau solde est de XXX FCFA. ID Transaction : XXXXXXXXXXX.,safe,fr,team
+Bonjour. Votre retrait de XXXXX Frs initie le [DATE] a ete effectue avec succes. Frais : 0 Frs. Nouveau solde : XXXXXX Frs.,safe,fr,team
+Felicitation ! Un cadeau de XXXX F CFA vous est offert. Profitez-en avant la fin de l'offre. Cliquez ici : https://cadeauwave.example/,scam,fr,team
+Felicitation ! Un cadeau de XXXX F CFA vous est offert. Profitez-en avant la fin de l'offre. Cliquez ici : https://cadeauwaveci.example/,scam,fr,team
+Your account has been credited with USD XXX.XX. Account: XXXX1234. Reference: XXXXXXXXXXXX. Available balance: USD XXXX.XX,safe,en,team
+Your card ending in XXXX was used for a payment of USD XXX.XX at MERCHANT. Transaction date: 22/12/2026.,safe,en,team
+A refund of XXX XOF has been credited to your account. Reference: XXXXXXXXXXXX.,safe,en,team
+Your transfer has been cancelled. Amount: XXX.XX EUR. Reference: XXXXXXXXXXXX. Status: Cancelled.,safe,en,team
+An adjustment of XXX XOF has been made to your account. New balance: XXX XOF. Reference: XXXXXXXXXXXX.,safe,en,team
+Your money transfer has been initiated. Amount: EUR XXX.XX. Destination: COTE D'IVOIRE. Reference: XXXXXXXXXX. Status: Processing.,safe,en,team
+Your money transfer is ready for collection. MTCN: XXXXXXXXXX. Destination: COTE D'IVOIRE. Amount: XXX EUR.,safe,en,team
+Your transfer has been completed. Amount sent: XXX.XX EUR. Recipient receives: XXX.XX XOF. Reference: XXXXXXXXXXXX.,safe,en,team
+"Go until jurong point, crazy.. Available only in bugis n great world la e buffet... Cine there got amore wat...",safe,en,public
+Ok lar... Joking wif u oni...,safe,en,public
+U dun say so early hor... U c already then say...,safe,en,public
+"Nah I don't think he goes to usf, he lives around here though",safe,en,public
+"FreeMsg Hey there darling it's been 3 week's now and no word back! I'd like some fun you up for it still? Tb ok! XxX std chgs to send, £1.50 to rcv",scam,en,public
+Even my brother is not like to speak with me. They treat me like aids patent.,safe,en,public
+As per your request 'Melle Melle (Oru Minnaminunginte Nurungu Vettam)' has been set as your callertune for all Callers. Press *9 to copy your friends Callertune,safe,en,public
+"I'm gonna be home soon and i don't want to talk about this stuff anymore tonight, k? I've cried enough today.",safe,en,public
+"SIX chances to win CASH! From 100 to 20,000 pounds txt> CSH11 and send to 87575. Cost 150p/day, 6days, 16+ TsandCs apply Reply HL 4 info",scam,en,public
+"URGENT! You have won a 1 week FREE membership in our £100,000 Prize Jackpot! Txt the word: CLAIM to No: 81010 T&C www.dbuk.net LCCLTD POBOX 4403LDNW1A7RW18",scam,en,public
+I've been searching for the right words to thank you for this breather. I promise i wont take your help for granted and will fulfil my promise. You have been wonderful and a blessing at all times.,safe,en,public
+I HAVE A DATE ON SUNDAY WITH WILL!!,safe,en,public
+"XXXMobileMovieClub: To use your credit, click the WAP link in the next txt message or click here>> http://wap. xxxmobilemovieclub.com?n=QJKGIGHJJGCBL",scam,en,public
+Oh k...i'm watching here:),safe,en,public
+Eh u remember how 2 spell his name... Yes i did. He v naughty make until i v wet.,safe,en,public
+Fine if thats the way u feel. Thats the way its gota b,safe,en,public
+"England v Macedonia - dont miss the goals/team news. Txt ur national team to 87077 eg ENGLAND to 87077 Try:WALES, SCOTLAND 4txt/ú1.20 POBOXox36504W45WQ 16+",scam,en,public
+Is that seriously how you spell his name?,safe,en,public
+I‘m going to try for 2 months ha ha only joking,safe,en,public
+So ü pay first lar... Then when is da stock comin...,safe,en,public
+Aft i finish my lunch then i go str down lor. Ard 3 smth lor. U finish ur lunch already?,safe,en,public
+Ffffffffff. Alright no way I can meet up with you sooner?,safe,en,public
+Just forced myself to eat a slice. I'm really not hungry tho. This sucks. Mark is getting worried. He knows I'm sick when I turn down pizza. Lol,safe,en,public
+Lol your always so convincing.,safe,en,public
+Did you catch the bus ? Are you frying an egg ? Did you make a tea? Are you eating your mom's left over dinner ? Do you feel my Love ?,safe,en,public
+"I'm back &amp; we're packing the car now, I'll let you know if there's room",safe,en,public
+Ahhh. Work. I vaguely remember that! What does it feel like? Lol,safe,en,public
+"Wait that's still not all that clear, were you not sure about me being sarcastic or that that's why x doesn't want to live with us",safe,en,public
+Yeah he got in at 2 and was v apologetic. n had fallen out and she was actin like spoilt child and he got caught up in that. Till 2! But we won't go there! Not doing too badly cheers. You?,safe,en,public
+K tell me anything about you.,safe,en,public
+For fear of fainting with the of all that housework you just did? Quick have a cuppa,safe,en,public
+Thanks for your subscription to Ringtone UK your mobile will be charged £5/month Please confirm by replying YES or NO. If you reply NO you will not be charged,scam,en,public
+Yup... Ok i go home look at the timings then i msg ü again... Xuhui going to learn on 2nd may too but her lesson is at 8am,safe,en,public
+SMS. ac Sptv: The New Jersey Devils and the Detroit Red Wings play Ice Hockey. Correct or Incorrect? End? Reply END SPTV,scam,en,public
+"Urgent UR awarded a complimentary trip to EuroDisinc Trav, Aco&Entry41 Or £1000. To claim txt DIS to 87121 18+6*£1.50(moreFrmMob. ShrAcomOrSglSuplt)10, LS1 3AJ",scam,en,public
+"Did you hear about the new ""Divorce Barbie""? It comes with all of Ken's stuff!",scam,en,public
+"Your free ringtone is waiting to be collected. Simply text the password ""MIX"" to 85069 to verify. Get Usher and Britney. FML, PO Box 5249, MK17 92H. 450Ppw 16",scam,en,public
+Sunshine Quiz Wkly Q! Win a top Sony DVD player if u know which country the Algarve is in? Txt ansr to 82277. £1.50 SP:Tyrone,scam,en,public
+Want 2 get laid tonight? Want real Dogging locations sent direct 2 ur mob? Join the UK's largest Dogging Network bt Txting GRAVEL to 69888! Nt. ec2a. 31p.msg@150p,scam,en,public
+You'll not rcv any more msgs from the chat svc. For FREE Hardcore services text GO to: 69988 If u get nothing u must Age Verify with yr network & try again,scam,en,public
+-PLS STOP bootydelious (32/F) is inviting you to be her friend. Reply YES-434 or NO-434 See her: www.SMS.ac/u/bootydelious STOP? Send STOP FRND to 62468,scam,en,public
+"BangBabes Ur order is on the way. U SHOULD receive a Service Msg 2 download UR content. If U do not, GoTo wap. bangb. tv on UR mobile internet/service menu",scam,en,public
+Are you unique enough? Find out from 30th August. www.areyouunique.co.uk,scam,en,public
+"Will u meet ur dream partner soon? Is ur career off 2 a flyng start? 2 find out free, txt HORO followed by ur star sign, e. g. HORO ARIES",scam,en,public
+Text & meet someone sexy today. U can find a date or even flirt its up to U. Join 4 just 10p. REPLY with NAME & AGE eg Sam 25. 18 -msg recd@thirtyeight pence,scam,en,public
+Congratulations ur awarded 500 of CD vouchers or 125gift guaranteed & Free entry 2 100 wkly draw txt MUSIC to 87066 TnCs www.Ldew.com1win150ppmx3age16,scam,en,public
+Hey I am really horny want to chat or see me naked text hot to 69698 text charged at 150pm to unsubscribe text stop 69698,scam,en,public
+Ringtone Club: Get the UK singles chart on your mobile each week and choose any top quality ringtone! This message is free of charge.,scam,en,public
+HMV BONUS SPECIAL 500 pounds of genuine HMV vouchers to be won. Just answer 4 easy questions. Play Now! Send HMV to 86688 More info:www.100percent-real.com,scam,en,public
+"SMS. ac Blind Date 4U!: Rodds1 is 21/m from Aberdeen, United Kingdom. Check Him out http://img. sms. ac/W/icmb3cktz8r7!-4 no Blind Dates send HIDE",scam,en,public
+"TheMob> Check out our newest selection of content, Games, Tones, Gossip, babes and sport, Keep your mobile fit and funky text WAP to 82468",scam,en,public
+"Think ur smart ? Win £200 this week in our weekly quiz, text PLAY to 85222 now!T&Cs WinnersClub PO BOX 84, M26 3UZ. 16+. GBP1.50/week",scam,en,public
+Fancy a shag? I do.Interested? sextextuk.com txt XXUK SUZY to 69876. Txts cost 1.50 per msg. TnCs on website. X,scam,en,public
+FREE entry into our £250 weekly competition just text the word WIN to 80086 NOW. 18 T&C www.txttowin.co.uk,scam,en,public
+Want 2 get laid tonight? Want real Dogging locations sent direct 2 ur Mob? Join the UK's largest Dogging Network by txting MOAN to 69888Nyt. ec2a. 31p.msg@150p,scam,en,public
+"You are guaranteed the latest Nokia Phone, a 40GB iPod MP3 player or a £500 prize! Txt word: COLLECT to No: 83355! IBHltd LdnW15H 150p/Mtmsgrcvd18+",scam,en,public
+Boltblue tones for 150p Reply POLY# or MONO# eg POLY3 1. Cha Cha Slide 2. Yeah 3. Slow Jamz 6. Toxic 8. Come With Me or STOP 4 more tones txt MORE,scam,en,public
+"LA BANQUE POSTALE : Votre accès est verrouillé, suivez ce lien pour consulter votre messagerie https://s.id/certinet",scam,fr,public
+"INFO ANTAI : Vous avez un retard de paiement de 35,00 €. Consultez votre dossier d'infraction via https://amende-gouvs-secure.com",scam,fr,public
+"Netflix : Votre abonnement a été interrompu, veuillez vous connecter afin de mettre à jour vos informations via netlixinfos.com",scam,fr,public
+"AMELI : Votre carte vitale arrive à expiration. Afin de continuer à bénéficier de ses avantages, veuillez la mettre à jour via aide-ameli.fr",scam,fr,public
+"ULYS PEAGE : un solde de 6,80 EUR reste impayé. Merci de régulariser la situation avant le [DATE] sur https://impaye-telepeage.com",scam,fr,public
+"Livraison de colis : Bonjour, vous êtes chez vous ? C'est le livreur. Votre colis ne rentrait pas dans votre boîte aux lettres. Choisissez ici votre nouveau créneau de livraison ou point relais : https://selection.mondial-replanification.com",scam,fr,public
+"C'est toi dans la vidéo ? [EMOJI] https://i1i.eu/VhXg6pFdM0",scam,fr,public
+"CRÉDIT AGRICOLE : Votre compte a été verrouillé. Suivez ce lien pour débloquer vos accès : https://secure-creditagricole.fr",scam,fr,public
+"C'est le livreur, votre colis ne rentrait pas dans la boîte aux lettres ce matin. Choisissez ici un nouveau créneau ou point relais : https://mondialreplanif-colis.com/",scam,fr,public
+"Bonjour c'est le livreur, votre colis ne rentrait pas dans la boîte aux lettres. Veuillez choisir un nouveau créneau ou point relais sur https://infoconsignes.com/suivi/67854",scam,fr,public
+"Nous avons essayé de livrer votre colis [REFERENCE], mais il n'y a aucun affranchissement. Suivez les instructions ici : http://bit.do/fHXvw",scam,fr,public
+"ASSURANCE MALADIE : Votre nouvelle carte vitale est disponible. Remplissez ce formulaire afin de rester couvert ! https://cpam-contact.fr",scam,fr,public
+"L'Agence Revenu du Canada a émis vos derniers bénéfices via INTERAC (virement électronique). Continuez au https://tiny.cc/wcs2oy pour déposer ces fonds.",scam,fr,public
+"Félicitations, vous avez gagné un cadeau Wave. Cliquez sur ce lien pour le récupérer.",scam,fr,public
+"WAVE CADEAU ! Votre bonus annuel de 37.000F est maintenant disponible. Authentifiez-vous à partir de ce lien pour en bénéficier.",scam,fr,public
+"Bonjour, Orange Money vous informe que vous avez reçu par erreur un message indiquant le gain d'un bélier. Nous nous excusons pour ce désagrément.",safe,fr,public
+"Salut je t’informe que je suis rentre en Côte d’Ivoire appel moi c’est urgent Miss : [NAME]",scam,fr,public
+"Coucou je suis bien rentrée de Belgique. Reviens-moi si tu es dispo. Merci",scam,fr,public
+"Félicitations ! Vous avez reçu un dépôt de XXXX F suite à votre retrait Orange Money de XXXXXXXXXXX. Merci de votre fidélité",safe,fr,team
+"Vous avez reçu une demande de débit avec la référence [REFERENCE]. Tapez *133# puis choisissez l'option retrait pour approuver.",safe,fr,team
+"Vous avez une transaction [REFERENCE] - LIGDICASH_CI en attente. Faites *155*15# pour payer.",safe,fr,team
+"Bonjour, je suis [NAME] de Digital G. Nous avons besoin de personnes pour laisser des avis sur Google Maps. Vous serez payé instantanément pour chaque avis que vous publierez...",scam,fr,public
+"Bonjour, je m'appelle [NAME]. L'Agence G recherche des personnes pour laisser des avis sur Google Maps.",scam,fr,public
+"Bonjour, je suis [NAME] de L'Agence G. Nous recherchons des personnes pour laisser des avis sur Google Maps. Vous serez payé instantanément pour chaque avis que vous publierez. Puis-je vous parler du poste ?",scam,fr,public
+"Coucou maman, c'est moi. J'ai eu un problème avec mon numéro de téléphone, c'est mon numéro temporaire. Envoie-moi un message sur WhatsApp sur ce numéro le plus rapidement possible !",scam,fr,public
+"Votre commande a été livrée. Cette session SMS prendra fin dans 5 min.",safe,fr,public
+"Un conducteur a besoin d'aide pour livrer votre commande Amazon. Répondez STOP pour ne plus recevoir de SMS concernant vos livraisons Amazon.",safe,fr,public
+"Bonjour, votre colis est dans la boîte aux lettres. Bonne journée, le livreur Amazon.",safe,fr,public
+"Je suis du service de renseignement. Votre nom est apparu dans une base de données comme celui de manifestants dans certains commentaires sur TikTok. Nous avons toutes les informations sur vous ainsi que votre famille.",scam,fr,public
+"[TRANSPORTEUR] a pris en charge votre livraison. Vous pouvez fixer le rendez-vous via le lien ci-dessous https://generix.com/...",safe,fr,public
+"Vous avez confirmé votre livraison le [DATE] entre 13h00 et 18h00.",safe,fr,public
+"Bonne nouvelle en Anjou Maine ! Votre conseiller s'adapte à votre agenda. Désormais, vous pouvez prendre RDV de 8h à 19h. À bientôt. STOP au 36008",safe,fr,public
+"[NAME] ([POSTCODE]) a gagné l'iPad 2 (offert par iTribu) — XXXX SMS envoyés !",safe,fr,team
+"[NAME] ([POSTCODE]) a gagné la vidange et le contrôle des niveaux (offert par Carrosserie Guignard) — XXXX SMS envoyés !",safe,fr,team
+"[NAME] ([POSTCODE]) a gagné le repas pour deux au restaurant (offert par Imoë) — XXXX SMS envoyés !",safe,fr,team
+"Coucou ! [NAME], la fille de mes amis est dans un concours pour une bourse d’études et l’occasion de monter sur scène. Un vote pour elle ? Merci !",scam,fr,public
+"Salut, pourrais-tu voter pour [NAME] ? C’est la fille de mes amis. Le premier prix est un cours de danse gratuit et c’est très important pour elle !",scam,fr,public
+"Ça te ressemble… [EMOJI] https://fffutu[.]re/jXxrbL",scam,fr,public
+"Ça te ressemble… [EMOJI] https://zomi[.]me/abM5w",scam,fr,public
+"Voici ci-joint la facture concernant votre dernière commande. N'hésitez pas à prendre contact avec nous pour toute autre demande ou information. Avec nos meilleures salutations.",scam,fr,public
+"Cher client, votre service client vous informe que vous avez reçu un nouveau message. Pour le visualiser en toute sécurité, voici le lien direct ci-dessous : Votre Espace. Cordialement.",scam,fr,public
+"Bonjour, après les derniers calculs de vos impôts sur le revenu, nous avons déterminé que vous êtes admissible à recevoir un remboursement d'impôt de 226,80 euros. Veuillez soumettre votre demande de remboursement via le formulaire.",scam,fr,public
+"Bonjour [NAME], merci d'avoir passé commande. Ta commande [REFERENCE] a été confirmée. Tu recevras un lien de suivi dès son expédition.",safe,fr,public
+"Excellente nouvelle, [NAME]. Ta commande a été expédiée depuis notre entrepôt. Pour suivre ta commande, visite ce lien : [LINK].",safe,fr,public
+"Bonjour [NAME], nous te rappelons ton rendez-vous prévu le [DATE] à [TIME]. Merci de nous prévenir si tu ne peux pas être présent.",safe,fr,public
+"Bonjour Madame, Monsieur. Veuillez trouver ci-joint votre facture impayée d'un montant de XXX euros. Paiement avant le [DATE]. Cordialement. Pièce jointe : factureXXXXX.zip",scam,fr,public
+"Madame, Monsieur, votre commande numéro [REFERENCE] d'un montant de XXXX euros a bien été encaissée par notre système de paiement. Vous trouverez votre facture et votre reçu ici : facture [REFERENCE].",scam,fr,public
+"Bonjour, votre facture du [DATE] est à présent disponible. La pièce jointe vous a été envoyée en fichier sécurisé. Pour consulter votre facture, veuillez entrer les identifiants de messagerie auxquels ce fichier a été envoyé.",scam,fr,public
+"La directive sur les services de paiement DSP2. Nous vous remercions d'avoir effectué votre achat avec succès. Votre paiement de XXXX euros chez [MERCHANT] a été validé. Vous trouverez ci-joint votre facture récapitulative.",scam,fr,public
+"Votre colis est arrivé. Votre colis [REFERENCE] a été remis à votre voisin qui a accepté de vous le garder. Colissimo vous remercie de votre confiance. Besoin de plus d'informations ? Consultez l'aide en ligne.",safe,fr,public
+"Votre Colissimo confié par [MERCHANT] sera livré [DATE]. Votre colis [REFERENCE] est en route. Il sera déposé directement dans votre boîte aux lettres si les dimensions le permettent.",safe,fr,public
+"Bonjour, je suis [NAME] de [COMPANY]. Seriez-vous intéressé par des postes flexibles ? Puis-je vous donner plus de détails ?",scam,fr,public
+"Bonjour, j'ai reçu un message de votre part concernant une offre d'emploi. Pouvez-vous m'en dire plus à ce sujet ? Je suis intéressé.",safe,fr,public
+"Votre commande est en cours de livraison, arrivée prévue pour [TIME].",safe,fr,public
+"Bonjour, je n'arrive pas à me connecter à mon espace en ligne. Numéro client [REFERENCE].",safe,fr,public
+"Bonjour, notre technicien travaille actuellement sur le problème. Votre compte sera réactivé très prochainement.",safe,fr,public
+"Tout fonctionne correctement, merci pour votre réactivité ! Bonne journée !",safe,fr,public
+"Bonjour, nous vous confirmons votre rendez-vous du [DATE] à [TIME] dans votre garage [GARAGE] pour l'entretien de votre véhicule.",safe,fr,public
+"Bonjour [NAME], la somme de XX euros a été versée sur votre compte en remboursement de la commande n°[REFERENCE]. Bonne journée.",safe,fr,public
+"Bonjour [NAME], nous vous rappelons votre rendez-vous chez [GARAGE] le [DATE] à [TIME]. Confirmez votre rendez-vous en répondant 1, 2 en cas d'annulation, 3 pour une modification.",safe,fr,public
+"[TITLE] [NAME], votre séjour du [DATE] au [DATE] a bien été enregistré à l'hôtel [HOTEL]. Nous sommes impatients de vous accueillir !",safe,fr,public
+"[MERCHANT] : votre commande [REFERENCE] a été expédiée. Suivez votre livraison en cliquant sur le lien : sms.link/[REFERENCE].",safe,fr,public
