@@ -11,12 +11,15 @@ from pathlib import Path
 ARCHIVE = Path(r"C:\Users\HP\Downloads\sms+spam+collection.zip")
 CSV_PATH = Path(__file__).with_name("messages.csv")
 PHONE = re.compile(r"(?:\+?\d[\d .()/-]{7,}\d)")
+KNOWN_NAMES = {"John Doe": "[NAME]", "Abiola": "[NAME]", "Jeri Stewart": "[NAME]", "Mark": "[NAME]", "Xuhui": "[NAME]", "Tyrone": "[NAME]", "Rodds1": "[NAME]"}
 
 
 def clean(text: str) -> str | None:
     text = " ".join(text.split())
     if not text or PHONE.search(text):
         return None
+    for name, replacement in KNOWN_NAMES.items():
+        text = re.sub(rf"\b{re.escape(name)}\b", replacement, text, flags=re.IGNORECASE)
     return text
 
 

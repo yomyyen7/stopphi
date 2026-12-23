@@ -33,8 +33,9 @@ evaluation showed that `suspicious` cases still need better calibration.
 
 We reached a balanced training set with 50 scam and 50 safe messages in each language
 category, with five additional French scam examples. The API, PWA, red-flag detector and
-fallback explanation work together. On 30 unseen public messages, the current model scored
-20/30 (**66.7%**).
+fallback explanation work together. On 30 unseen public English SMS from the SMS Spam
+Collection, the current model scored 21/30 (**70.0%**). This is not yet a test on French
+messages or on Mobile Money scams.
 
 ## What we learned
 
@@ -45,5 +46,5 @@ false alerts that need to be measured and reduced.
 
 ## What's next
 
-We will collect more consented real messages, improve French and mobile-money coverage,
+We will collect more consented real messages, especially French and Mobile Money examples,
 review the suspicious threshold with the team, and test the deployed demo on phones.
