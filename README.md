@@ -58,9 +58,9 @@ The free plan sleeps after 15 minutes without traffic; the first visit then take
 ## Evaluation
 
 The training dataset contains 205 anonymised messages: 105 scams and 100 safe messages,
-in English and French. On 32 unseen public SMS, StopPhi classified 21 correctly (**65.6%**).
-The test contained 16 scams and 16 safe messages. Six scams and five safe messages were
-classified as suspicious. These results are kept in `data/test_results.csv`.
+in English and French. On 34 unseen public SMS, StopPhi classified 21 correctly (**61.8%**).
+The test contained 17 scams and 17 safe messages. Seven scams and four safe messages were
+classified incorrectly or as suspicious. These results are kept in `data/test_results.csv`.
 
 The test is still mainly English and is not yet a representative test on French messages
 or on Mobile Money scams. The public English

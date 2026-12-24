@@ -34,12 +34,12 @@ evaluation showed that `suspicious` cases still need better calibration.
 We reached a balanced training set with 50 scam and 50 safe messages in each language
 category, with five additional French scam examples. The API, PWA, red-flag detector and
 fallback explanation work together. On 30 unseen public English SMS from the SMS Spam
-Collection, the current model scored 21/32 (**65.6%**). The test contained 16 scams and
-16 safe messages. It is still mainly English and is not yet a representative test on
+Collection, the current model scored 21/34 (**61.8%**). The test contained 17 scams and
+17 safe messages. It is still mainly English and is not yet a representative test on
 French messages or on Mobile Money scams.
 
-On 32 unseen public SMS, StopPhi flagged 10 of 16 scam messages as scam or suspicious.
-Five of 16 normal messages were flagged as suspicious, which we are working to reduce.
+On 34 unseen public SMS, StopPhi flagged 10 of 17 scam messages as scam or suspicious.
+Four of 17 normal messages were flagged as suspicious, which we are working to reduce.
 
 ## What we learned
 
