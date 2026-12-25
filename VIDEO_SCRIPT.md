@@ -51,9 +51,9 @@ fallback when the service is unavailable."
 
 **Voice:**
 "We never present synthetic messages as real messages. Phone numbers, names and private
-data are removed from the dataset. On 30 unseen public English SMS from the SMS Spam
-Collection, the current model scored 21 out of 30, or 70 percent. This is not yet a
-French or Mobile Money evaluation, so that limitation is part of our result."
+data are removed from the dataset. On 34 unseen public messages (31 English SMS + 3
+French Mobile Money cases), the current model scored 21 out of 34, or 61.8 percent.
+This evaluation includes initial French Mobile Money cases and needs broader coverage."
 
 ## 2:30–2:50 — Installation and languages
 
