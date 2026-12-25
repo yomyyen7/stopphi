@@ -47,7 +47,7 @@ _COMPILED = {k: re.compile(v, re.IGNORECASE) for k, v in _PATTERNS.items()}
 
 
 # Digits inside a web address (tracking ids, timestamps) are not phone numbers.
-_URL = re.compile(r"(https?://|www\.)\S+", re.IGNORECASE)
+_URL = re.compile(r"(https?://|www\.)\S+|\b[a-z0-9-]+\.(com|net|org|info|xyz|top|site|online|app|link|ly|me|ci|sn|cm|buzz|club|shop|live|click|vip|icu)/\S*", re.IGNORECASE)
 
 
 def find_indicators(text: str) -> list[Indicator]:

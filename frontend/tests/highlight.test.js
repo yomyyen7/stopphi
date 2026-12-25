@@ -48,3 +48,11 @@ test("a clue covered by a longer passage shares its number spot only when it has
   assert.deepEqual(marks("Open bit.ly/gift", ["short_link", "prize"]), [["bit.ly/gift", 1, 2]]);
   assert.deepEqual(marks("A gift: bit.ly/gift", ["short_link", "prize"]), [["gift", 1], ["bit.ly/gift", 2]]);
 });
+
+test("digits inside a link are not marked as a phone number", () => {
+  const text = "Essaie voir https://shuob.buzz/DDaic/ci-fr?1225909401426575864&t=1798210182 ou appelle le 07 07 12 34 56";
+  assert.deepEqual(marks(text, ["link", "phone_number"]),
+    [["https://shuob.buzz/DDaic/ci-fr?1225909401426575864&t=1798210182", 1], ["07 07 12 34 56", 2]]);
+  assert.deepEqual(marks("Va sur shuob.buzz/1225909401426575864", ["link"]), // the API finds no phone here
+    [["shuob.buzz/1225909401426575864", 1]]);
+});
