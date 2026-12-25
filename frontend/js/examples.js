@@ -1,6 +1,6 @@
 // Messages offered on the home screen, in the same order in both languages:
 // two scams, one suspicious, one everyday message.
-// They go through the real API, so check their verdicts again after retraining the model.
+// They go through the real API: backend/tests/test_examples.py checks their verdicts with the current data.
 // Titles describe the message and never announce the verdict.
 export const EXAMPLES = {
   en: [
@@ -11,7 +11,7 @@ export const EXAMPLES = {
   ],
   fr: [
     { icon: "gift", title: "Gain", text: "Félicitations ! Votre numéro a gagné 75 000 F à la tombola de Noël. Réclamez votre cadeau ici : bit.ly/noel-gain" },
-    { icon: "lock", title: "Compte bloqué", text: "Votre compte sera suspendu ce soir. Envoyez votre code secret pour le garder actif." },
+    { icon: "lock", title: "Compte bloqué", text: "Votre compte sera suspendu ce soir. Pour le garder actif, confirmez votre code secret ici : bit.ly/compte-actif" },
     { icon: "phone", title: "Service client", text: "Bonjour, ici le service client. Merci de nous rappeler au sujet de votre compte." },
     { icon: "chat", title: "Invitation", text: "Salut, tu es libre samedi ? On déjeune à la maison vers 13 h." },
   ],

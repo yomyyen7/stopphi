@@ -5,6 +5,7 @@ import { rememberCheck } from "./history.js";
 import { renderHistory, startHistory } from "./history-view.js";
 import { applyTexts, getLang, setLang, t } from "./i18n.js";
 import { icon } from "./icons.js";
+import { offerAfterCheck } from "./install.js";
 import { readerReady, readScreenshot } from "./ocr.js";
 import { renderResult } from "./result.js";
 
@@ -117,7 +118,7 @@ async function run(text, place) {
   failed = false;
   $("retry").hidden = true;
   say(place, "error");
-  say(place, "status");
+  say(place, "status", place === "result" && "checking"); // the form shows it on its button
   drawForm();
   try {
     const analysis = await analyze(text, lang);
@@ -126,6 +127,7 @@ async function run(text, place) {
     if (place === "form") openResult({ text, lang, analysis, fromScreenshot });
     else renderResult(Object.assign(checked, { lang, analysis }));
     rememberCheck(checked);
+    offerAfterCheck();
   } catch (err) {
     if (request !== latestRequest) return;
     failed = place === "form";
