@@ -105,3 +105,15 @@ def test_phone_numbers_and_emails_are_hidden_before_llm(monkeypatch):
     assert "07 12 34 56 78" not in sent["prompt"]
     assert "scammer@mail.com" not in sent["prompt"]
     assert "[NUMBER]" in sent["prompt"] and "[EMAIL]" in sent["prompt"]
+
+
+def test_digits_inside_a_link_are_not_a_phone_number():
+    from app.indicators import find_indicators
+    keys = {i.key for i in find_indicators(
+        "Je pensais que c'était faux mais j'ai reçu 30.000 F, essaie voir "
+        "https://shuob.buzz/DDaicVFTYb/ci-fr?1225909401426575864&s=wa&t=1798210182&"
+    )}
+    assert "phone_number" not in keys
+    assert "link" in keys and "money_amount" in keys
+    assert "phone_number" in {i.key for i in find_indicators("Appelez vite le 07 07 12 34 56")}
+    assert "link" in {i.key for i in find_indicators("Réclamez sur shuob.buzz")}

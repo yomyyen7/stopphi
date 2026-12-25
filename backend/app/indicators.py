@@ -31,7 +31,7 @@ INDICATORS = {
 }
 
 _PATTERNS = {
-    "link": r"(https?://|www\.|\b[a-z0-9-]+\.(com|net|org|info|xyz|top|site|online|app|link|ly|me|ci|sn|cm)\b)",
+    "link": r"(https?://|www\.|\b[a-z0-9-]+\.(com|net|org|info|xyz|top|site|online|app|link|ly|me|ci|sn|cm|buzz|club|shop|live|click|vip|icu)\b)",
     "short_link": r"\b(bit\.ly|tinyurl\.com|t\.co|cutt\.ly|is\.gd|rb\.gy|shorturl\.at|goo\.gl|tiny\.cc)\b",
     "apk": r"(\.apk\b|install(ez|er)? l'application|download the app|install the app|télécharge(z|r)? l'app)",
     "code_request": r"(\bcode\b|\bpin\b|\botp\b|mot de passe|password|code secret|secret code|verification code|code de (validation|confirmation))",
@@ -46,8 +46,18 @@ _PATTERNS = {
 _COMPILED = {k: re.compile(v, re.IGNORECASE) for k, v in _PATTERNS.items()}
 
 
+# Digits inside a web address (tracking ids, timestamps) are not phone numbers.
+_URL = re.compile(r"(https?://|www\.)\S+", re.IGNORECASE)
+
+
 def find_indicators(text: str) -> list[Indicator]:
-    found = [INDICATORS[k] for k, rx in _COMPILED.items() if rx.search(text or "")]
+    text = text or ""
+    without_urls = _URL.sub(" ", text)
+    found = [
+        INDICATORS[k]
+        for k, rx in _COMPILED.items()
+        if rx.search(without_urls if k == "phone_number" else text)
+    ]
     # A shortened link is a stronger signal than a plain link: keep only one of them.
     keys = {i.key for i in found}
     if "short_link" in keys:
