@@ -3,7 +3,7 @@
 
 // Copied from backend/app/indicators.py. tests/highlight.test.js fails if the two differ.
 export const PATTERNS = {
-  link: String.raw`(https?://|www\.|\b[a-z0-9-]+\.(com|net|org|info|xyz|top|site|online|app|link|ly|me|ci|sn|cm)\b)`,
+  link: String.raw`(https?://|www\.|\b[a-z0-9-]+\.(com|net|org|info|xyz|top|site|online|app|link|ly|me|ci|sn|cm|buzz|club|shop|live|click|vip|icu)\b)`,
   short_link: String.raw`\b(bit\.ly|tinyurl\.com|t\.co|cutt\.ly|is\.gd|rb\.gy|shorturl\.at|goo\.gl|tiny\.cc)\b`,
   apk: String.raw`(\.apk\b|install(ez|er)? l'application|download the app|install the app|télécharge(z|r)? l'app)`,
   code_request: String.raw`(\bcode\b|\bpin\b|\botp\b|mot de passe|password|code secret|secret code|verification code|code de (validation|confirmation))`,
@@ -16,6 +16,11 @@ export const PATTERNS = {
 };
 
 const LINKS = new Set(["link", "short_link", "apk"]);
+
+// Same as _URL in backend/app/indicators.py: digits inside a web address are not a phone number.
+const URL_RX = String.raw`(https?://|www\.)\S+|\b[a-z0-9-]+\.(com|net|org|info|xyz|top|site|online|app|link|ly|me|ci|sn|cm|buzz|club|shop|live|click|vip|icu)[/?]\S*`;
+const inUrl = (text, index) => [...text.matchAll(new RegExp(URL_RX, "gi"))]
+  .some((u) => index >= u.index && index < u.index + u[0].length);
 
 // The patterns often stop in the middle of a word ("bloqu", "$5"): widen to what a reader sees.
 function widen(text, start, end, key) {
@@ -34,7 +39,9 @@ function widen(text, start, end, key) {
 
 function findPassages(text, keys) {
   return keys.filter((key) => key in PATTERNS).flatMap((key) =>
-    [...text.matchAll(new RegExp(PATTERNS[key], "gi"))].map((m) => widen(text, m.index, m.index + m[0].length, key)));
+    [...text.matchAll(new RegExp(PATTERNS[key], "gi"))]
+      .filter((m) => key !== "phone_number" || !inUrl(text, m.index))
+      .map((m) => widen(text, m.index, m.index + m[0].length, key)));
 }
 
 // Where passages overlap, the longest one is kept. A clue left without any passage of its own

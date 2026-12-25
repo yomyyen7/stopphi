@@ -48,3 +48,19 @@ test("a clue covered by a longer passage shares its number spot only when it has
   assert.deepEqual(marks("Open bit.ly/gift", ["short_link", "prize"]), [["bit.ly/gift", 1, 2]]);
   assert.deepEqual(marks("A gift: bit.ly/gift", ["short_link", "prize"]), [["gift", 1], ["bit.ly/gift", 2]]);
 });
+
+test("digits inside a link are not marked as a phone number", () => {
+  const text = "Essaie voir https://shuob.buzz/DDaic/ci-fr?1225909401426575864&t=1798210182 ou appelle le 07 07 12 34 56";
+  assert.deepEqual(marks(text, ["link", "phone_number"]),
+    [["https://shuob.buzz/DDaic/ci-fr?1225909401426575864&t=1798210182", 1], ["07 07 12 34 56", 2]]);
+  for (const link of ["shuob.buzz/1225909401426575864", "shuob.buzz?1225909401426575864"]) {
+    assert.deepEqual(marks(`Va sur ${link} ou appelle le 07 07 12 34 56`, ["link", "phone_number"]),
+      [[link, 1], ["07 07 12 34 56", 2]]);
+  }
+});
+
+test("the web-address rule is the same as the back end's", () => {
+  const python = readFileSync(new URL("../../backend/app/indicators.py", import.meta.url), "utf8");
+  const js = readFileSync(new URL("../js/highlight.js", import.meta.url), "utf8");
+  assert.equal(js.match(/URL_RX = String\.raw`(.*)`;/)[1], python.match(/_URL = re\.compile\(r"(.*)", re\.IGNORECASE\)/)[1]);
+});
