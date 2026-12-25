@@ -33,8 +33,11 @@ evaluation showed that `suspicious` cases still need better calibration.
 
 We reached a balanced training set with 50 scam and 50 safe messages in each language
 category, with five additional French scam examples. The API, PWA, red-flag detector and
-fallback explanation work together. On 30 unseen public messages, the current model scored
-20/30 (**66.7%**).
+fallback explanation work together. On 34 unseen public messages (31 English SMS + 3 French Mobile Money cases), the current model scored 21/34 (**61.8%**). The test contained 17 scams and 17 safe messages. It needs broader French and Mobile Money coverage.
+
+On 34 unseen public messages, StopPhi flagged 15 of 17 scam messages as scam or suspicious
+(10 as `scam` and 5 as `suspicious`). Five of 17 normal messages were flagged as
+`suspicious`, which we are working to reduce.
 
 ## What we learned
 
@@ -45,5 +48,7 @@ false alerts that need to be measured and reduced.
 
 ## What's next
 
-We will collect more consented real messages, improve French and mobile-money coverage,
-review the suspicious threshold with the team, and test the deployed demo on phones.
+We will collect more consented real messages, especially French and Mobile Money examples,
+review the suspicious threshold with the team, and fix a known weakness: a fake Orange
+Money deposit sent from a personal number was classified as `safe`. We will also test the
+deployed demo on phones.
