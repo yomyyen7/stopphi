@@ -18,7 +18,7 @@ export const PATTERNS = {
 const LINKS = new Set(["link", "short_link", "apk"]);
 
 // Same as _URL in backend/app/indicators.py: digits inside a web address are not a phone number.
-const URL_RX = String.raw`(https?://|www\.)\S+|\b[a-z0-9-]+\.(com|net|org|info|xyz|top|site|online|app|link|ly|me|ci|sn|cm|buzz|club|shop|live|click|vip|icu)/\\S*`;
+const URL_RX = String.raw`(https?://|www\.)\S+|\b[a-z0-9-]+\.(com|net|org|info|xyz|top|site|online|app|link|ly|me|ci|sn|cm|buzz|club|shop|live|click|vip|icu)[/?]\S*`;
 const inUrl = (text, index) => [...text.matchAll(new RegExp(URL_RX, "gi"))]
   .some((u) => index >= u.index && index < u.index + u[0].length);
 

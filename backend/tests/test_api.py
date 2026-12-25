@@ -117,4 +117,5 @@ def test_digits_inside_a_link_are_not_a_phone_number():
     assert "link" in keys and "money_amount" in keys
     assert "phone_number" in {i.key for i in find_indicators("Appelez vite le 07 07 12 34 56")}
     assert "link" in {i.key for i in find_indicators("Réclamez sur shuob.buzz")}
-    assert "phone_number" not in {i.key for i in find_indicators("Va sur shuob.buzz/1225909401426575864")}
+    for link in ("shuob.buzz/1225909401426575864", "shuob.buzz?1225909401426575864"):
+        assert "phone_number" not in {i.key for i in find_indicators(f"Va sur {link}")}
