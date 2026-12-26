@@ -36,7 +36,7 @@ category, with five additional French scam examples. The API, PWA, red-flag dete
 fallback explanation work together. On 34 unseen public messages (31 English SMS + 3 French Mobile Money cases), the current model scored 21/34 (**61.8%**). The test contained 17 scams and 17 safe messages. It needs broader French and Mobile Money coverage.
 
 On 34 unseen public messages, StopPhi flagged 15 of 17 scam messages as scam or suspicious
-(10 as `scam` and 5 as `suspicious`). Five of 17 normal messages were flagged as
+(9 as `scam` and 6 as `suspicious`). Five of 17 normal messages were flagged as
 `suspicious`, which we are working to reduce.
 
 ## What we learned
