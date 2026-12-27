@@ -69,7 +69,11 @@ Hidalgo (UCI Machine Learning Repository, DOI [10.24432/C5CC84](https://doi.org/
 licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Synthetic messages
 are marked `synthetic` in the dataset and are never presented as messages actually received.
 
-Demo link: [TODO - add the deployed URL]
+Demo links:
+
+- [StopPhi PWA](https://stopphi.onrender.com)
+- [Adaption model demo](https://stopphip.adaptionlabs.app)
+- [GitHub repository](https://github.com/yomyyen7/stopphi)
 
 Screenshots: [TODO - add demo screenshots]
 
