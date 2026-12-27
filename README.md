@@ -4,6 +4,11 @@
 Paste or share a suspicious message: StopPhi tells you in seconds if it is a **scam**, **suspicious** or **safe**,
 explains why in plain language (English or French) and gives you the right reflex.
 
+No account, no sign-up: open the app and check a message in seconds.
+
+- **Try the app:** https://stopphi.onrender.com (free server: the first visit can take about 50 seconds to wake up)
+- **Try our own fine-tuned model:** https://stopphip.adaptionlabs.app
+
 Built for [ForgeHacks December 2026](https://forgehacks-december-2026.devpost.com/) (AI + Cybersecurity track).
 
 ## How it works
@@ -49,6 +54,20 @@ The free plan sleeps after 15 minutes without traffic; the first visit then take
 }
 ```
 
+## Our own model, trained with Adaption
+
+We also trained our own model for this task with [Adaption](https://adaptionlabs.ai):
+
+1. **Adaptive Data** rewrote the explanations of our 205 training pairs: the dataset went from grade B (9/10) to grade A (10/10), and from 32 to 263 distinct explanations.
+2. **Visualize Data** showed that automatic expansion had made the data 96% scams. We removed the off-topic rows and rebalanced it to 60% scams / 40% safe before training.
+3. **AutoScientist** fine-tuned **Qwen3.5-4B** with LoRA (SFT) on the balanced data, plus 750 general-purpose rows to keep the model's general abilities.
+
+The fine-tuned model, `adaption_stopphi_scam_detection`, answers in the same JSON format as our app
+(verdict, short explanation, one action). You can try it in the demo page linked above.
+The main app does not call it yet: Adaption serves fine-tuned models through its interface builder,
+not through the API our back end uses, so the app still uses Gemma 4 31B on Adaption for explanations.
+Serving the fine-tuned model from the app is our next step.
+
 ## Team
 
 - **YEO**: AI & back-end
@@ -59,8 +78,8 @@ The free plan sleeps after 15 minutes without traffic; the first visit then take
 
 The training dataset contains 205 anonymised messages: 105 scams and 100 safe messages,
 in English and French. On 34 unseen public SMS, StopPhi classified 21 correctly (**61.8%**).
-The test contained 17 scams and 17 safe messages. Seven scams and four safe messages were
-classified incorrectly or as suspicious. These results are kept in `data/test_results.csv`.
+The test contained 17 scams and 17 safe messages. Of the 17 scams, 9 were classified as scam, 6 as
+suspicious and 2 as safe; 5 safe messages were classified as suspicious. These results are kept in `data/test_results.csv`.
 
 The test is still mainly English and is not yet a representative test on French messages
 or on Mobile Money scams. The public English
@@ -69,12 +88,11 @@ Hidalgo (UCI Machine Learning Repository, DOI [10.24432/C5CC84](https://doi.org/
 licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Synthetic messages
 are marked `synthetic` in the dataset and are never presented as messages actually received.
 
-Demo link: [TODO - add the deployed URL]
-
-Screenshots: [TODO - add demo screenshots]
+Demo link: https://stopphi.onrender.com
 
 ## Privacy
 
-StopPhi does not store the messages it analyses. The verdict is computed on our own server.
+StopPhi needs no account and does not store the messages it analyses. The history of past checks stays on
+the user's phone and can be deleted at any time. The verdict is computed on our own server.
 To write the explanation, the message text is sent to our LLM provider (Adaption), after phone numbers
 and e-mail addresses are replaced with `[NUMBER]` and `[EMAIL]`. Without an API key, nothing leaves the server.
